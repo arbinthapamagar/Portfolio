@@ -39,9 +39,17 @@ function EducationCard({ item, index }) {
                 <motion.span
                     whileHover={{ rotate: -8, scale: 1.08 }}
                     transition={{ type: 'spring', stiffness: 320, damping: 18 }}
-                    className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-glow-500/25 to-berry-400/20 text-glow-300"
+                    className={`grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-2xl ${
+                        item.logoUrl
+                            ? 'bg-white p-1.5'
+                            : 'bg-gradient-to-br from-glow-500/25 to-berry-400/20 text-glow-300'
+                    }`}
                 >
-                    <Icon className="h-6 w-6" />
+                    {item.logoUrl ? (
+                        <img src={item.logoUrl} alt={item.institution || ''} loading="lazy" className="h-full w-full object-contain" />
+                    ) : (
+                        <Icon className="h-6 w-6" />
+                    )}
                 </motion.span>
 
                 <div className="min-w-0 flex-1">

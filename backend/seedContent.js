@@ -41,6 +41,7 @@ const PROJECTS = [
         role: 'Solo developer',
         featured: true,
         order: 1,
+        screenshots: [{ url: '/projects/ultron.jpg', publicId: '' }],
         links: { github: `${GH}/BOT`, liveDemo: '' },
     },
     {
@@ -53,6 +54,7 @@ const PROJECTS = [
         role: 'Software developer & AI',
         featured: true,
         order: 2,
+        screenshots: [{ url: '/projects/tempu.jpg', publicId: '' }],
         links: { github: `${GH}/Tempu`, liveDemo: '' },
     },
     {
@@ -65,6 +67,7 @@ const PROJECTS = [
         role: 'Solo developer',
         featured: true,
         order: 3,
+        screenshots: [{ url: '/projects/vintuna.jpg', publicId: '' }],
         links: { github: `${GH}/VIntuna_Ecommerce`, liveDemo: '' },
     },
     {
@@ -77,19 +80,8 @@ const PROJECTS = [
         role: 'Solo developer',
         featured: true,
         order: 4,
+        screenshots: [{ url: '/projects/a11y.jpg', publicId: '' }],
         links: { github: `${GH}/accessibility`, liveDemo: '' },
-    },
-    {
-        title: 'Matat — Agency Portfolio CMS',
-        description:
-            'A bilingual (Hebrew/English) agency site where literally every section is database-driven: hero, about, projects, apps, team, gallery, clients, testimonials, section headings and footer. The React frontend renders whatever the API returns, and a full admin panel behind JWT auth manages all of it — including drag-and-drop image dropzones, per-record detail pages, an inbox for contact messages with read state, and an embedded AI chat assistant.',
-        problemSolved:
-            'The client needed to change copy, swap images and publish new case studies without a developer and without a redeploy, in two languages with opposite reading directions. So nothing is hard-coded: eleven Mongoose models each get a controller, and singleton sections (hero, about, footer) upsert one document while collections paginate. Images go through Multer to Cloudinary with the publicId stored alongside the URL, so replacing or deleting a record also cleans up the remote asset instead of leaking orphans. The same architecture is what this portfolio is built on.',
-        stack: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT', 'Cloudinary', 'Vite'],
-        role: 'Software developer',
-        featured: false,
-        order: 5,
-        links: { github: `${GH}/Matat-portfolio`, liveDemo: '' },
     },
     {
         title: 'Bilingual Documentation Chatbot',
@@ -101,6 +93,7 @@ const PROJECTS = [
         role: 'Solo developer',
         featured: false,
         order: 6,
+        screenshots: [{ url: '/projects/chatbot.jpg', publicId: '' }],
         links: { github: `${GH}/ChatBot`, liveDemo: '' },
     },
     {
@@ -113,18 +106,20 @@ const PROJECTS = [
         role: 'Solo developer',
         featured: false,
         order: 7,
+        screenshots: [{ url: '/projects/shortener.jpg', publicId: '' }],
         links: { github: `${GH}/Assessment`, liveDemo: '' },
     },
     {
         title: 'Laravel E-Commerce Storefront',
         description:
-            'A server-rendered e-commerce app on Laravel 13 with Blade and Livewire: product catalogue by category and brand, cart, checkout with payment handling, order history, user auth, addresses, and an admin area for products, categories and orders.',
+            'A server-rendered e-commerce app on Laravel 13 with Blade: product catalogue by category and brand, cart, checkout with payment handling, order history, user auth, addresses, and an admin area for products, categories and orders.',
         problemSolved:
-            'Built to work inside a classic MVC framework rather than the SPA-plus-API pattern I default to, which meant learning where Laravel wants each responsibility: Eloquent relationships instead of hand-joined queries, resource controllers and route middleware (`guest`, auth) instead of bespoke guards, Blade component composition instead of React components, and Livewire for the interactive pieces so the cart updates without me writing a separate front end. The payoff is a much sharper sense of what a framework gives you for free versus what I had been rebuilding by hand in Express.',
-        stack: ['Laravel', 'PHP', 'Blade', 'Livewire', 'MySQL'],
+            'Built to work inside a classic MVC framework rather than the SPA-plus-API pattern I default to, which meant learning where Laravel wants each responsibility: Eloquent relationships instead of hand-joined queries, resource controllers and route middleware (`guest`, auth) instead of bespoke guards, and Blade component composition instead of React components. The payoff is a much sharper sense of what a framework gives you for free versus what I had been rebuilding by hand in Express.',
+        stack: ['Laravel', 'PHP', 'Blade', 'MySQL'],
         role: 'Solo developer',
         featured: false,
         order: 8,
+        screenshots: [{ url: '/projects/laravel.jpg', publicId: '' }],
         links: { github: `${GH}/e-commerce`, liveDemo: '' },
     },
     {
@@ -137,6 +132,7 @@ const PROJECTS = [
         role: 'Solo developer',
         featured: false,
         order: 9,
+        screenshots: [{ url: '/projects/shopify.jpg', publicId: '' }],
         links: { github: `${GH}/shopify-learning-`, liveDemo: '' },
     },
     {
@@ -149,6 +145,7 @@ const PROJECTS = [
         role: 'Solo developer',
         featured: false,
         order: 10,
+        screenshots: [{ url: '/projects/video.jpg', publicId: '' }],
         links: { github: `${GH}/Arbeen_Backend`, liveDemo: '' },
     },
     {
@@ -161,6 +158,7 @@ const PROJECTS = [
         role: 'Solo developer',
         featured: false,
         order: 11,
+        screenshots: [{ url: '/projects/portfolio.jpg', publicId: '' }],
         links: { github: `${GH}/Portfolio`, liveDemo: '' },
     },
     {
@@ -173,6 +171,7 @@ const PROJECTS = [
         role: 'Self-directed learning',
         featured: false,
         order: 12,
+        screenshots: [{ url: '/projects/fundamentals.jpg', publicId: '' }],
         links: { github: GH, liveDemo: '' },
     },
 ];
@@ -185,7 +184,7 @@ const SERVICES = [
         details:
             'Every production system on this site is a Node service: Express on top of Mongoose, JWT access/refresh rotation with httpOnly cookies, Multer-to-Cloudinary uploads, and a layered apiError / apiResponse / asyncHandler convention so every route succeeds and fails in one predictable shape. On the query side I lean on aggregation pipelines rather than over-fetching and slicing in Node. TypeScript where the surface is worth typing — the accessibility engine is entirely TS.',
         highlights: [
-            'Express + Mongoose APIs with JWT access/refresh rotation — the pattern behind this portfolio, VIntuna and the Matat CMS.',
+            'Express + Mongoose APIs with JWT access/refresh rotation — the pattern behind this portfolio and VIntuna.',
             'Aggregation-pipeline pagination via mongoose-aggregate-paginate-v2, so joins and filtering happen in the database rather than in Node.',
             'A layered apiError / apiResponse / asyncHandler convention so every route has one success shape and one failure shape.',
             'TypeScript end to end on the accessibility engine: a Playwright + axe-core CLI with typed rule, standard and report modules.',
@@ -260,15 +259,15 @@ const SERVICES = [
         title: 'Python, PHP & Laravel',
         description: 'Beyond the JavaScript stack.',
         details:
-            'Python is where the AI work lives — FastAPI services, LangChain/LangGraph, local model orchestration. PHP and Laravel came from deliberately building inside a classic MVC framework instead of the SPA-plus-API pattern I default to: Eloquent relationships rather than hand-joined queries, resource controllers and route middleware, Blade composition, and Livewire for the interactive pieces. Worth it for knowing what a framework gives you for free versus what I had been rebuilding by hand.',
+            'Python is where the AI work lives — FastAPI services, LangChain/LangGraph, local model orchestration. PHP and Laravel came from deliberately building inside a classic MVC framework instead of the SPA-plus-API pattern I default to: Eloquent relationships rather than hand-joined queries, resource controllers and route middleware, and Blade composition. Worth it for knowing what a framework gives you for free versus what I had been rebuilding by hand.',
         highlights: [
             'Python for the AI layer: FastAPI services, LangChain and LangGraph, and local model orchestration on Ollama.',
             'Laravel across four production products at Matat — ShipOS, TextMe, MYLO and the voucher apps.',
             'Eloquent relationships, resource controllers and route middleware instead of the hand-rolled equivalents I had been writing in Express.',
-            'Blade composition with Livewire for the interactive pieces, and a Laravel storefront built from scratch.',
+            'Blade component composition, and a Laravel storefront built from scratch.',
         ],
         icon: 'terminal',
-        items: ['Python', 'PHP', 'Laravel', 'Blade', 'Livewire'],
+        items: ['Python', 'PHP', 'Laravel', 'Blade'],
         order: 6,
     },
     {
@@ -293,6 +292,7 @@ const SERVICES = [
 const MATAT = {
     company: 'Matat Technology',
     companyUrl: 'https://matat.co.il/',
+    logoUrl: '/logos/matat-mark.png',
     location: 'Kathmandu, Nepal',
 };
 
@@ -318,6 +318,8 @@ const EXPERIENCE = [
                     'Fixed restock scope settings silently persisting "all variants" — the save reported success while quietly discarding the narrower choice the merchant had just made.',
                     'Added collapsible variant rows and variant images to the product picker, so a 40-variant product stopped burying the rest of the page.',
                     'Rewrote the restock-notification block help text after watching people misread when the back-in-stock form actually appears.',
+                    "Added a store-wide export of restock subscribers with filters: built in the background, stored in S3 and emailed as a download link that expires after seven days, in Hebrew or English.",
+                    "Made restock SMS links open the exact variant the customer subscribed to, and leave off ?variant= for products that only have the default variant.",
                 ],
             },
             {
@@ -329,6 +331,12 @@ const EXPERIENCE = [
                     'Surfaced the ShipOS server IPs in the ip_blocked warning — merchants whose host firewalled our callbacks previously saw a dead integration with nothing to whitelist.',
                     'Put branch-pickup package requirements into settings, so carrier constraints show before a merchant enables the option rather than after a shipment is rejected.',
                     'Worked inside deliberately cache-and-lock-protected shipment creation on all four entry points, where weakening the guard reintroduces a duplicate-shipment race with real carrier charges attached.',
+                    "Rebuilt the customer tracking page to show each carrier's real statuses (HFD, Run Software) behind a per-carrier setting, and made sure a returned or cancelled parcel can never show as delivered.",
+                    "Fixed address parsing for the YDM carrier: read the street a buyer typed on the second address line, keep the house letter, and keep apartment text and \"פרטי\" (private house) out of the street.",
+                    "Made the checkout address lookup reject Geoapify results outside the buyer's city, and cut apartment, floor and entrance off the street line sent to Run Software.",
+                    "Wrote the merchant user guide in English and Hebrew with real screenshots, and wired every app screen's Help button to open the guide on that page's chapter, built from Polaris components.",
+                    "Set the thermal shipping label to the full 100 mm width, with regression tests so the layout cannot drift back.",
+                    "In the WooCommerce plugin, pickup points now load as the map moves and show the nearest points for a town with none, and the pickup method can be hidden by shipping class or order weight.",
                 ],
             },
             {
@@ -341,6 +349,10 @@ const EXPERIENCE = [
                     'Added SMS delivery alongside email, so a recipient with a phone number and no inbox still receives their voucher.',
                     'Allowed staff to send an SMS manually regardless of opt-in — the automatic path respects consent, but support needed a deliberate override for customers who had asked directly.',
                     'Made the voucher balance line dynamic, so the PDF shows the real remaining balance rather than the original face value.',
+                    "Added order cancellation with per-channel and per-item control and deferred scheduled vouchers, and cancel retried vouchers when the order is refunded.",
+                    "Added two-way voucher sync between Shopify and EasyBizy, with per-branch API credentials and a Test Connection that really checks them.",
+                    "Made sending reliable: retry EasyBizy 409 conflicts, reuse one Chromium for PDFs, retry failed PDF and email sends, and let a failed email resend at its original scheduled time.",
+                    "Sent retried and resent voucher emails to the recipient instead of the buyer.",
                 ],
             },
             {
@@ -351,6 +363,8 @@ const EXPERIENCE = [
                 highlights: [
                     'Reworked recipient extraction so the Hebrew line-item properties map correctly onto the voucher fields.',
                     'Handled the self-purchase case: a customer buying for themselves leaves the recipient fields empty, which previously produced a voucher addressed to nobody.',
+                    "Read the Hebrew scheduling fields (מועד שליחה / זמן פגישה) so a voucher goes out when the buyer asked for it.",
+                    "Added a \"buy for me\" voucher design and per-branch logos on the voucher PDF.",
                 ],
             },
             {
@@ -393,41 +407,49 @@ const EXPERIENCE = [
     {
         title: 'Admin Officer — Documentation',
         company: 'Kalinchok Manpower',
+        logoUrl: '/logos/kalinchok-manpower-mark.png',
         location: 'Kathmandu, Nepal',
         period: '',
         description:
-            'A foreign-employment recruitment agency, where every placement is a paper trail: demand letters, labour approvals, medicals, insurance, visas and tickets, each with its own issuing office and its own deadline. I ran the documentation side of that pipeline for outgoing candidates.',
+            'A foreign-employment recruitment agency, where every placement is a paper trail: demand letters, labour approvals, medicals, insurance, visas and tickets, each with its own issuing office and its own deadline. I ran the documentation side of that pipeline for outgoing candidates. Alongside the paperwork I was the office\'s designer, editor and tech support.',
         highlights: [
             'Prepared and checked candidate files end to end — passport, contract, medical report, insurance and visa paperwork — before submission, so files were not returned over a missing page.',
             'Compiled demand letters, job agreements and labour-approval submissions, and tracked each one through to approval rather than filing and hoping.',
             'Kept the applicant register current — stage, outstanding document, next deadline — so anyone could say where a candidate stood without opening the cabinet.',
             'Sequenced medical, insurance, embassy and ticketing steps in the order they actually depend on, instead of stalling on a step booked too early.',
             'Handled the agency\'s routine correspondence and kept the filing system fit for audit and repeat verification requests.',
+            "Designed the agency's graphics — vacancy posters, notices and social-media posts — and edited the photos and short videos used to promote openings.",
+            "Provided the office's technical support: setting up and troubleshooting computers, printers and software so daily work did not stall.",
         ],
-        techStack: 'Documentation, Correspondence, Record Keeping, MS Excel, MS Word',
+        techStack: 'Documentation, Correspondence, Record Keeping, MS Excel, MS Word, Graphic Design, Photo Editing, Video Editing, Technical Support',
         order: 3,
     },
     {
         title: 'Admin Officer — Quotations & Tenders',
         company: 'Kalinchok Security Pvt. Ltd.',
+        logoUrl: '/logos/kalinchok-security-mark.png',
+        companyUrl: 'https://ksecurity.com.np/',
         location: 'Kathmandu, Nepal',
         period: '',
         description:
-            'A manned-guarding company that wins its work by bid. I prepared the quotations and tender submissions behind that — costing a deployment, assembling the legal documents a bid has to carry, and getting it in before the deadline closed.',
+            'A manned-guarding company that wins its work by bid. I prepared the quotations and tender submissions behind that — costing a deployment, assembling the legal documents a bid has to carry, and getting it in before the deadline closed. Alongside the bids I handled the company\'s graphic design, photo and video editing, and technical support.',
         highlights: [
             'Built service quotations from post counts, shift patterns and duty hours, so a price reflected the deployment it was actually paying for.',
             'Assembled tender and bid documents — company registration, PAN/VAT, tax clearance, experience certificates and rate sheets — and filed them against published deadlines.',
             'Tracked tender notices for relevant contracts and flagged the ones worth bidding, closing date attached.',
             'Maintained client contracts, renewal dates and guard deployment records, and raised monthly invoices from attendance.',
             'Ran day-to-day office administration: correspondence, filing, and the paperwork that follows a contract once it is won.',
+            "Designed company graphics — notices, posters and social-media posts — and edited the photos and short videos used for its promotion.",
+            "Provided the office's technical support: setting up and troubleshooting computers, printers and software so daily work did not stall.",
         ],
-        techStack: 'Tender Preparation, Quotations, Invoicing, Record Keeping, MS Excel',
+        techStack: 'Tender Preparation, Quotations, Invoicing, Record Keeping, MS Excel, Graphic Design, Photo Editing, Video Editing, Technical Support',
         order: 4,
     },
     {
         title: 'Admin Officer',
         company: 'Sherpa Adventure Gear',
         companyUrl: 'https://www.sherpaadventuregear.com/',
+        logoUrl: '/logos/sherpa-adventure-gear-mark.png',
         location: 'Kathmandu, Nepal',
         period: '',
         description:
@@ -450,6 +472,7 @@ const EDUCATION = [
     {
         title: 'Bachelor of Science (Hons) in Information Technology',
         institution: 'Texas College of Management and IT',
+        logoUrl: '/logos/texas-college-mark.png',
         affiliation: 'Affiliated with Lincoln University',
         location: 'Kathmandu, Nepal',
         period: 'Graduated 2026',
@@ -469,6 +492,8 @@ const EDUCATION = [
     {
         title: 'MERN Stack Training',
         institution: 'Broadway Infosys',
+        logoUrl: '/logos/broadway-infosys-mark.png',
+        institutionUrl: 'https://broadwayinfosys.com/',
         location: 'Kathmandu, Nepal',
         period: '2024',
         kind: 'training',

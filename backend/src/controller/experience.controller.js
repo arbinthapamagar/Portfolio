@@ -60,7 +60,7 @@ const parseBool = (value) => {
 
 const TEXT_FIELDS = [
     'title', 'company', 'companyUrl', 'location', 'period',
-    'description', 'techStack', 'liveUrl',
+    'description', 'techStack', 'liveUrl', 'logoUrl',
 ];
 
 const experienceController = asyncHandler(async (req, res) => {

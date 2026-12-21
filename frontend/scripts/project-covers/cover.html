@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Project cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Heebo:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --ink-950:#100d26;--ink-900:#171334;--ink-850:#1d1840;--ink-800:#251f4f;--ink-700:#302863;--ink-600:#453a85;
+  --mist-100:#fdf8ec;--mist-300:#e7dcc4;--mist-500:#a99e93;--mist-600:#857a72;
+  --glow-400:#eeddbe;--glow-500:#dfc79b;--glow-600:#c2a878;
+  --berry-300:#a99cf5;--berry-400:#8b7ce8;--berry-500:#6f5cd8;--berry-600:#5844bd;
+  --ok:#7fd6a8;--bad:#f08a8a;--warn:#f2c46b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:1000px;overflow:hidden}
+body{background:var(--ink-950);color:var(--mist-100);font-family:Inter,sans-serif;position:relative}
+.bg{position:absolute;inset:0;background:
+  radial-gradient(900px 600px at 12% 8%,rgba(111,92,216,.38),transparent 60%),
+  radial-gradient(800px 600px at 95% 100%,rgba(223,199,155,.20),transparent 60%),
+  linear-gradient(160deg,var(--ink-900),var(--ink-950))}
+.grid{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(var(--mist-100) 1px,transparent 1px),linear-gradient(90deg,var(--mist-100) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
+.stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.tag{position:absolute;left:64px;top:52px;display:flex;align-items:center;gap:14px;font-family:'Space Grotesk';font-size:26px;font-weight:600;letter-spacing:.02em;color:var(--glow-400);z-index:5}
+.tag .dot{width:14px;height:14px;border-radius:50%;background:var(--berry-400);box-shadow:0 0 24px var(--berry-400)}
+.win{background:rgba(29,24,64,.92);border:1px solid rgba(169,156,245,.25);border-radius:22px;box-shadow:0 40px 120px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03) inset;overflow:hidden}
+.bar{height:52px;display:flex;align-items:center;gap:10px;padding:0 22px;background:rgba(16,13,38,.7);border-bottom:1px solid rgba(169,156,245,.15)}
+.bar i{width:14px;height:14px;border-radius:50%;background:#3b3370;display:block}
+.bar i:nth-child(1){background:#e07a7a}.bar i:nth-child(2){background:#e6c46a}.bar i:nth-child(3){background:#7fcf9a}
+.bar span{margin-left:18px;font-family:'JetBrains Mono';font-size:17px;color:var(--mist-500)}
+.mono{font-family:'JetBrains Mono',monospace}
+.disp{font-family:'Space Grotesk'}
+.pill{display:inline-block;padding:6px 14px;border-radius:999px;font-size:15px;font-weight:500;background:rgba(139,124,232,.18);color:var(--berry-300);border:1px solid rgba(139,124,232,.35)}
+.pill.g{background:rgba(223,199,155,.14);color:var(--glow-400);border-color:rgba(223,199,155,.35)}
+.pill.ok{background:rgba(127,214,168,.14);color:var(--ok);border-color:rgba(127,214,168,.35)}
+.pill.bad{background:rgba(240,138,138,.14);color:var(--bad);border-color:rgba(240,138,138,.35)}
+.pill.warn{background:rgba(242,196,107,.14);color:var(--warn);border-color:rgba(242,196,107,.35)}
+.card{background:rgba(37,31,79,.75);border:1px solid rgba(169,156,245,.18);border-radius:16px}
+.muted{color:var(--mist-500)}
+.line{height:12px;border-radius:6px;background:rgba(231,220,196,.14)}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grid"></div>
+<div class="tag"><span class="dot"></span><span id="tagtext"></span></div>
+<div class="stage" id="stage"></div>
+<script>
+const P = {};
+
+/* 1 — Ultron */
+P.ultron = ['ULTRON · local agent', `
+<div style="display:flex;gap:28px;transform:translateY(30px)">
+ <div class="win" style="width:900px">
+  <div class="bar"><i></i><i></i><i></i><span>ultron — agent session · qwen2.5-coder:7b (local)</span></div>
+  <div class="mono" style="padding:30px 34px;font-size:19px;line-height:1.75">
+   <div><span style="color:var(--glow-500)">you ›</span> summarise the Q3 report in ~/docs and open a PR with the fixes</div>
+   <div style="margin-top:14px;color:var(--berry-300)">◆ thought: need the PDF first, then search the repo</div>
+   <div class="muted">↳ tool <span style="color:var(--mist-100)">files.read</span>(~/docs/q3-report.pdf) <span style="color:var(--ok)">✓ 42 chunks</span></div>
+   <div class="muted">↳ tool <span style="color:var(--mist-100)">rag.query</span>("revenue variance") <span style="color:var(--ok)">✓ 6 hits</span></div>
+   <div class="muted">↳ tool <span style="color:var(--mist-100)">shell.run</span>(pytest -q) <span style="color:var(--ok)">✓ 128 passed</span></div>
+   <div class="muted">↳ tool <span style="color:var(--mist-100)">git.commit</span> · <span style="color:var(--mist-100)">github.pr_create</span> <span style="color:var(--ok)">✓ #214</span></div>
+   <div style="margin-top:18px"><span style="color:var(--glow-500)">ultron ›</span> Revenue grew 18% QoQ, driven by…</div>
+   <div class="muted" style="font-size:16px;margin-top:6px">[1] q3-report.pdf p.4 &nbsp; [2] q3-report.pdf p.11</div>
+   <div style="margin-top:26px;color:var(--mist-600)">● nothing left this machine · ollama · chroma · sqlite</div>
+  </div>
+ </div>
+ <div style="display:flex;flex-direction:column;gap:12px;width:300px">
+  <div class="disp" style="font-size:20px;color:var(--glow-400);margin-bottom:6px">RAG pipeline</div>
+  ${['contextualize','analyze','expand','MMR retrieve','rerank','assemble','reason'].map((s,i)=>`
+   <div class="card" style="padding:14px 18px;display:flex;align-items:center;gap:14px;${i===4?'border-color:var(--berry-400);box-shadow:0 0 30px rgba(139,124,232,.35)':''}">
+    <span class="mono" style="color:var(--berry-300);font-size:16px">0${i+1}</span><span style="font-size:19px">${s}</span>
+    <span style="margin-left:auto;color:${i<4?'var(--ok)':i===4?'var(--glow-500)':'var(--mist-600)'}">${i<4?'✓':i===4?'●':'○'}</span></div>`).join('')}
+ </div>
+</div>`];
+
+/* 2 — Tempu */
+P.tempu = ['TEMPU · EV rides', `
+<div style="display:flex;gap:40px;align-items:center;transform:translateY(20px)">
+ <div style="width:400px;height:800px;border-radius:52px;background:#0c0a1e;border:10px solid #2a2450;box-shadow:0 40px 120px rgba(0,0,0,.6);overflow:hidden;position:relative">
+  <svg width="380" height="520" style="display:block;background:#1a1640">
+   <g stroke="#2f2862" stroke-width="14" fill="none"><path d="M-10 120 H400"/><path d="M-10 300 H400"/><path d="M90 -10 V540"/><path d="M270 -10 V540"/><path d="M-10 440 L400 380"/></g>
+   <path d="M80 470 C 90 330, 200 330, 270 250 S 300 120, 300 90" stroke="#dfc79b" stroke-width="7" fill="none" stroke-dasharray="2 0"/>
+   <circle cx="80" cy="470" r="13" fill="#8b7ce8"/><circle cx="80" cy="470" r="28" fill="#8b7ce8" opacity=".25"/>
+   <circle cx="300" cy="90" r="13" fill="#dfc79b"/>
+   <rect x="180" y="300" width="44" height="26" rx="8" fill="#7fd6a8"/>
+  </svg>
+  <div style="padding:20px 22px">
+   <div class="disp" style="font-size:23px;font-weight:600">Thamel → Patan</div>
+   <div class="muted" style="font-size:16px;margin:4px 0 14px">4.8 km · women-first ride · EV</div>
+   <div class="card" style="padding:14px;display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#a99cf5,#dfc79b)"></div><div><div style="font-size:17px">Sita M. · ★ 4.9</div><div class="muted" style="font-size:14px">bid Rs 310 · 3 min</div></div><span class="pill ok" style="margin-left:auto;font-size:13px">accept</span></div>
+   <div style="margin-top:12px;height:50px;border-radius:14px;background:#e05a6a;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:17px">SOS</div>
+  </div>
+ </div>
+ <div class="win" style="width:760px;height:640px">
+  <div class="bar"><i></i><i></i><i></i><span>tempu admin · trips</span></div>
+  <div style="padding:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+   ${[['Active trips','128'],['Drivers online','64'],['Wallet payouts','Rs 2.1L']].map(([a,b])=>`<div class="card" style="padding:18px"><div class="muted" style="font-size:15px">${a}</div><div class="disp" style="font-size:32px;font-weight:600;margin-top:6px">${b}</div></div>`).join('')}
+  </div>
+  <div style="padding:0 26px">
+   ${[['#T-4821','Bidding','warn'],['#T-4820','On trip','ok'],['#T-4819','Completed','g'],['#T-4818','SOS raised','bad'],['#T-4817','Completed','g']].map(([id,s,c])=>`<div style="display:flex;align-items:center;gap:20px;padding:15px 6px;border-bottom:1px solid rgba(169,156,245,.12);font-size:17px"><span class="mono" style="color:var(--berry-300)">${id}</span><div class="line" style="width:220px"></div><span class="pill ${c}" style="margin-left:auto">${s}</span></div>`).join('')}
+   <div class="card" style="margin-top:20px;padding:16px 18px;display:flex;gap:12px;align-items:center"><span class="pill">AI support</span><span style="font-size:16px">“What is the night fare?” → cited from fare-policy.md</span></div>
+  </div>
+ </div>
+</div>`];
+
+/* 3 — VIntuna */
+const prod = (n,p,h)=>`<div class="card" style="overflow:hidden"><div style="height:170px;background:linear-gradient(135deg,hsl(${h},45%,38%),hsl(${h+40},50%,22%));display:flex;align-items:center;justify-content:center"><div style="width:90px;height:110px;border-radius:18px;background:rgba(255,255,255,.18)"></div></div><div style="padding:14px 16px"><div style="font-size:17px">${n}</div><div style="display:flex;justify-content:space-between;margin-top:6px"><span class="disp" style="color:var(--glow-400);font-size:18px">${p}</span><span class="muted" style="font-size:14px">★ 4.${(h%5)+4}</span></div></div></div>`;
+P.vintuna = ['VINTUNA · storefront', `
+<div class="win" style="width:1380px;transform:translateY(30px)">
+ <div class="bar"><i></i><i></i><i></i><span>vintuna.store</span></div>
+ <div style="display:flex;align-items:center;gap:26px;padding:20px 30px;border-bottom:1px solid rgba(169,156,245,.12)">
+  <span class="disp" style="font-size:28px;font-weight:700">VIntuna</span>
+  <div style="flex:1;height:46px;border-radius:12px;background:rgba(16,13,38,.6);border:1px solid rgba(169,156,245,.2);display:flex;align-items:center;padding:0 18px" class="muted">Search products…</div>
+  <span class="pill g">Cart · 3</span>
+ </div>
+ <div style="display:flex">
+  <div style="flex:1;padding:24px 30px">
+   <div style="height:120px;border-radius:16px;background:linear-gradient(110deg,var(--berry-600),var(--ink-700) 60%,rgba(223,199,155,.35));display:flex;align-items:center;padding:0 30px;margin-bottom:22px"><div><div class="disp" style="font-size:30px;font-weight:600">Winter sale · up to 40% off</div><div style="font-size:17px;opacity:.8;margin-top:4px">tiered discounts applied at checkout</div></div></div>
+   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px">
+    ${prod('Wool overshirt','Rs 3,450',260)}${prod('Canvas tote','Rs 1,200',30)}${prod('Ceramic mug set','Rs 1,890',200)}${prod('Desk lamp','Rs 2,750',300)}
+   </div>
+  </div>
+  <div style="width:320px;padding:24px 26px 24px 0">
+   <div class="card" style="padding:18px;height:100%">
+    <div class="disp" style="font-size:20px;margin-bottom:14px">Ask VIntuna</div>
+    <div style="background:rgba(139,124,232,.2);padding:12px 14px;border-radius:12px;font-size:16px;margin-bottom:10px">Is the overshirt warm enough for -5°?</div>
+    <div style="background:rgba(16,13,38,.6);padding:12px 14px;border-radius:12px;font-size:16px;line-height:1.5">Yes — 80% merino. Size M is in stock, and the sale price applies.</div>
+   </div>
+  </div>
+ </div>
+</div>`];
+
+/* 4 — Accessibility */
+P.a11y = ['A11Y COMPLIANCE ENGINE', `
+<div style="display:flex;gap:30px;transform:translateY(30px)">
+ <div class="win" style="width:500px">
+  <div class="bar"><i></i><i></i><i></i><span>$ a11y scan store.co.il</span></div>
+  <div style="padding:34px;text-align:center">
+   <svg width="300" height="300" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" stroke="#302863" stroke-width="18" fill="none"/><circle cx="100" cy="100" r="80" stroke="#dfc79b" stroke-width="18" fill="none" stroke-dasharray="502" stroke-dashoffset="140" stroke-linecap="round" transform="rotate(-90 100 100)"/><text x="100" y="108" text-anchor="middle" fill="#fdf8ec" font-family="Space Grotesk" font-size="48" font-weight="700">72</text><text x="100" y="134" text-anchor="middle" fill="#a99e93" font-family="Inter" font-size="13">/ 100</text></svg>
+   <div class="disp" style="font-size:24px;margin-top:10px">IS-5568 · WCAG 2.2 AA</div>
+   <div style="display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap"><span class="pill bad">14 critical</span><span class="pill warn">22 serious</span><span class="pill ok">5 pages</span></div>
+   <div class="muted" style="font-size:16px;margin-top:22px">Report: HTML · PDF · Hebrew / English</div>
+  </div>
+ </div>
+ <div class="win" style="width:820px">
+  <div class="bar"><i></i><i></i><i></i><span>findings · who caused it?</span></div>
+  <div style="padding:20px 26px">
+   ${[['color-contrast','Low contrast on sale badge','theme','auto-fixable','ok'],['button-name','Icon button has no label','app: popup-pro','AI-fixable','warn'],['image-alt','Product image missing alt','theme','AI-fixable','warn'],['aria-hidden-focus','Focusable item in hidden modal','app: reviews','external','bad'],['label','Newsletter input unlabelled','theme','manual','g'],['link-name','Social links are empty','theme','auto-fixable','ok']].map(([r,t,src,fix,c])=>`
+    <div style="display:flex;align-items:center;gap:16px;padding:17px 8px;border-bottom:1px solid rgba(169,156,245,.12)">
+     <span class="mono" style="color:var(--berry-300);font-size:15px;width:170px">${r}</span>
+     <span style="font-size:17px;flex:1">${t}</span>
+     <span class="pill ${src==='theme'?'':'g'}" style="font-size:13px">${src}</span>
+     <span class="pill ${c}" style="font-size:13px">${fix}</span></div>`).join('')}
+   <div class="mono muted" style="font-size:15px;margin-top:20px">diff(server HTML, rendered DOM) → classes only after JS = injected by an app</div>
+  </div>
+ </div>
+</div>`];
+
+/* 5 — Bilingual chatbot */
+P.chatbot = ['DOCS CHATBOT · HE / EN', `
+<div class="win" style="width:1300px;height:760px;display:flex;flex-direction:column;transform:translateY(30px)">
+ <div class="bar"><i></i><i></i><i></i><span>docs-assistant · engine: claude ⇄ ollama/mistral</span></div>
+ <div style="display:flex;flex:1">
+  <div style="width:290px;border-right:1px solid rgba(169,156,245,.12);padding:22px">
+   <div class="pill g" style="margin-bottom:18px">+ New thread</div>
+   ${['Shipping labels setup','הגדרת משלוחים','Webhook retries','החזרות והחלפות','API rate limits'].map((t,i)=>`<div style="padding:12px 14px;border-radius:10px;margin-bottom:6px;font-size:16px;${i===1?'background:rgba(139,124,232,.2)':''};${/[א-ת]/.test(t)?'direction:rtl;font-family:Heebo':''}">${t}</div>`).join('')}
+  </div>
+  <div style="flex:1;padding:30px 40px;display:flex;flex-direction:column;gap:18px">
+   <div style="align-self:flex-end;max-width:560px;background:rgba(139,124,232,.25);padding:16px 20px;border-radius:18px 18px 4px 18px;font-size:19px;direction:rtl;font-family:Heebo">איך אני מגדיר משלוח חינם מעל 200 ש״ח?</div>
+   <div style="max-width:680px;background:rgba(16,13,38,.6);border:1px solid rgba(169,156,245,.15);padding:18px 22px;border-radius:18px 18px 18px 4px;font-size:19px;line-height:1.65;direction:rtl;font-family:Heebo">בהגדרות ← משלוחים, הוסיפו כלל חדש מסוג ״סכום מינימלי״ והזינו 200. הכלל חל על כל שיטות המשלוח.<div style="direction:ltr;text-align:left;margin-top:10px"><span class="pill" style="font-size:13px">docs/shipping.md</span> <span class="pill g" style="font-size:13px">web search</span></div></div>
+   <div style="align-self:flex-end;max-width:560px;background:rgba(139,124,232,.25);padding:16px 20px;border-radius:18px 18px 4px 18px;font-size:19px">And does it apply to express shipping?</div>
+   <div style="max-width:680px;background:rgba(16,13,38,.6);border:1px solid rgba(169,156,245,.15);padding:18px 22px;border-radius:18px 18px 18px 4px;font-size:19px;line-height:1.6">Yes — the minimum-amount rule applies to every method unless you exclude one.</div>
+   <div style="margin-top:auto;height:58px;border-radius:14px;background:rgba(16,13,38,.6);border:1px solid rgba(169,156,245,.25);display:flex;align-items:center;padding:0 20px" class="muted">Ask in Hebrew or English…</div>
+  </div>
+ </div>
+</div>`];
+
+/* 6 — URL shortener */
+P.shortener = ['URL SHORTENER · analytics', `
+<div class="win" style="width:1320px;height:740px;transform:translateY(30px)">
+ <div class="bar"><i></i><i></i><i></i><span>sho.rt · dashboard</span></div>
+ <div style="padding:30px 36px">
+  <div style="display:flex;gap:16px">
+   <div style="flex:1;height:64px;border-radius:14px;background:rgba(16,13,38,.6);border:1px solid rgba(169,156,245,.25);display:flex;align-items:center;padding:0 22px;font-size:19px" class="muted">https://example.com/blog/a-very-long-article-url-about-caching…</div>
+   <div style="height:64px;padding:0 34px;border-radius:14px;background:var(--glow-500);color:var(--ink-950);display:flex;align-items:center;font-weight:600;font-size:19px">Shorten</div>
+  </div>
+  <div class="card" style="margin-top:20px;padding:18px 22px;display:flex;align-items:center;gap:18px"><span class="mono" style="font-size:22px;color:var(--glow-400)">sho.rt/k9Xa2</span><span class="pill ok">created</span><span class="muted" style="margin-left:auto;font-size:15px">rate limit · 18 / 20 per min left</span></div>
+  <div style="display:flex;gap:24px;margin-top:24px">
+   <div class="card" style="flex:1;padding:24px">
+    <div style="display:flex;justify-content:space-between"><span class="disp" style="font-size:21px">Clicks · last 14 days</span><span class="disp" style="font-size:21px;color:var(--glow-400)">4,812</span></div>
+    <div style="display:flex;align-items:flex-end;gap:14px;height:260px;margin-top:22px">
+     ${[30,45,38,60,52,70,64,88,76,95,82,110,98,124].map((h,i)=>`<div style="flex:1;height:${h*2}px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,${i===13?'var(--glow-500)':'var(--berry-400)'},rgba(111,92,216,.25))"></div>`).join('')}
+    </div>
+   </div>
+   <div class="card" style="width:330px;padding:24px">
+    <div class="disp" style="font-size:21px;margin-bottom:16px">Top links</div>
+    ${[['k9Xa2','1,920'],['pQ71m','1,204'],['zz8Lw','806'],['a0Cde','512']].map(([c,n])=>`<div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(169,156,245,.12);font-size:18px"><span class="mono" style="color:var(--berry-300)">/${c}</span><span>${n}</span></div>`).join('')}
+    <div class="mono muted" style="font-size:14px;margin-top:20px">docker compose up --build</div>
+   </div>
+  </div>
+ </div>
+</div>`];
+
+/* 7 — Laravel storefront */
+P.laravel = ['LARAVEL STOREFRONT', `
+<div class="win" style="width:1320px;transform:translateY(30px)">
+ <div class="bar"><i></i><i></i><i></i><span>shop.test/products/leather-backpack</span></div>
+ <div style="display:flex;gap:40px;padding:36px 42px">
+  <div style="width:520px;height:540px;border-radius:20px;background:linear-gradient(140deg,#6b4a2e,#2b1c12);display:flex;align-items:center;justify-content:center"><div style="width:240px;height:300px;border-radius:40px 40px 24px 24px;background:rgba(255,220,180,.22);border:3px solid rgba(255,220,180,.35)"></div></div>
+  <div style="flex:1">
+   <div style="display:flex;gap:10px"><span class="pill">Bags</span><span class="pill g">Brand · Nomad</span></div>
+   <div class="disp" style="font-size:44px;font-weight:600;margin-top:18px">Leather Backpack</div>
+   <div class="disp" style="font-size:32px;color:var(--glow-400);margin-top:10px">$129.00</div>
+   <div style="margin-top:22px;display:flex;flex-direction:column;gap:12px"><div class="line" style="width:90%"></div><div class="line" style="width:80%"></div><div class="line" style="width:60%"></div></div>
+   <div style="display:flex;gap:16px;align-items:center;margin-top:34px">
+    <div class="card" style="display:flex;align-items:center;gap:22px;padding:12px 20px;font-size:22px"><span>−</span><span class="disp">2</span><span>+</span></div>
+    <div style="height:58px;padding:0 34px;border-radius:14px;background:var(--glow-500);color:var(--ink-950);display:flex;align-items:center;font-weight:600;font-size:19px">Add to cart</div>
+   </div>
+   <div class="card" style="margin-top:30px;padding:18px 22px">
+    <div style="display:flex;justify-content:space-between;font-size:18px"><span>Cart <span class="pill ok" style="font-size:12px">livewire · updated</span></span><span class="disp">3 items · $287.00</span></div>
+   </div>
+   <div class="mono muted" style="font-size:15px;margin-top:22px">Blade · Livewire · Eloquent · MySQL</div>
+  </div>
+ </div>
+</div>`];
+
+/* 8 — Shopify admin app */
+P.shopify = ['SHOPIFY EMBEDDED APP', `
+<div class="win" style="width:1360px;height:760px;background:#f1f1f1;color:#303030;transform:translateY(30px)">
+ <div class="bar" style="background:#1a1a1a;border:0"><i></i><i></i><i></i><span style="color:#bbb">admin.shopify.com/store/demo/apps/product-manager</span></div>
+ <div style="display:flex;height:708px">
+  <div style="width:240px;background:#ebebeb;padding:20px 16px;font-size:16px;line-height:2.4;color:#4a4a4a">
+   <div>Home</div><div>Orders</div><div>Products</div><div>Customers</div><div style="margin-top:10px;font-weight:600;color:#303030">Apps</div><div style="background:#fff;border-radius:8px;padding:0 12px;font-weight:600;color:#303030">Product Manager</div>
+  </div>
+  <div style="flex:1;padding:26px 32px">
+   <div style="display:flex;align-items:center"><div style="font-size:26px;font-weight:700">Products</div><div style="margin-left:auto;background:#303030;color:#fff;padding:10px 18px;border-radius:10px;font-size:16px;font-weight:600">Create product</div></div>
+   <div style="background:#fff;border-radius:14px;margin-top:20px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.05);overflow:hidden">
+    <div style="display:flex;padding:14px 20px;font-size:15px;color:#616161;background:#f7f7f7;border-bottom:1px solid #e3e3e3"><span style="flex:2">Product</span><span style="flex:1">Status</span><span style="flex:1">Inventory</span><span style="flex:1">Type</span></div>
+    ${[['Merino beanie','Active','42 in stock','Accessories','#cde8d6','#1d6b3d'],['Trail runner 2','Active','18 in stock','Shoes','#cde8d6','#1d6b3d'],['Rain shell','Draft','0 in stock','Outerwear','#e3e3e3','#555'],['Canvas tote','Active','96 in stock','Bags','#cde8d6','#1d6b3d'],['Gift card','Active','∞','Gift','#cde8d6','#1d6b3d'],['Wool socks (3)','Archived','5 in stock','Accessories','#fde2c8','#8a4b0f']].map(([n,s,inv,t,bg,fg],i)=>`<div style="display:flex;align-items:center;padding:16px 20px;font-size:17px;border-bottom:1px solid #eee"><span style="flex:2;display:flex;align-items:center;gap:14px"><span style="width:42px;height:42px;border-radius:8px;background:hsl(${i*55},40%,80%)"></span>${n}</span><span style="flex:1"><span style="background:${bg};color:${fg};padding:4px 12px;border-radius:8px;font-size:14px">${s}</span></span><span style="flex:1;color:#616161">${inv}</span><span style="flex:1;color:#616161">${t}</span></div>`).join('')}
+   </div>
+   <div style="margin-top:20px;font-family:'JetBrains Mono';font-size:15px;color:#7a7a7a">query products(first: 25) · Admin GraphQL · Prisma sessions</div>
+  </div>
+ </div>
+</div>`];
+
+/* 9 — Video backend */
+P.video = ['VIDEO PLATFORM API', `
+<div style="display:flex;gap:28px;transform:translateY(30px)">
+ <div class="win" style="width:620px">
+  <div class="bar"><i></i><i></i><i></i><span>routes · /api/v1</span></div>
+  <div style="padding:22px 26px">
+   ${[['POST','/users/register','ok'],['POST','/users/login','ok'],['POST','/users/refresh-token','ok'],['GET','/videos?page=2&limit=10',''],['POST','/videos  (multipart)','warn'],['PATCH','/videos/:id','g'],['POST','/subscriptions/c/:channelId','ok'],['GET','/users/c/:username',''],['DELETE','/videos/:id','bad']].map(([m,p,c])=>`<div style="display:flex;align-items:center;gap:16px;padding:13px 4px;border-bottom:1px solid rgba(169,156,245,.12)"><span class="pill ${c}" style="width:92px;text-align:center;font-size:13px">${m}</span><span class="mono" style="font-size:17px">${p}</span></div>`).join('')}
+  </div>
+ </div>
+ <div class="win" style="width:700px">
+  <div class="bar"><i></i><i></i><i></i><span>200 OK · GET /users/c/arbin</span></div>
+  <pre class="mono" style="padding:26px 30px;font-size:18px;line-height:1.7;color:var(--mist-300)">{
+  <span style="color:var(--berry-300)">"statusCode"</span>: <span style="color:var(--glow-500)">200</span>,
+  <span style="color:var(--berry-300)">"data"</span>: {
+    <span style="color:var(--berry-300)">"username"</span>: <span style="color:var(--ok)">"arbin"</span>,
+    <span style="color:var(--berry-300)">"avatar"</span>: <span style="color:var(--ok)">"res.cloudinary.com/…"</span>,
+    <span style="color:var(--berry-300)">"subscribersCount"</span>: <span style="color:var(--glow-500)">1284</span>,
+    <span style="color:var(--berry-300)">"channelsSubscribedTo"</span>: <span style="color:var(--glow-500)">37</span>,
+    <span style="color:var(--berry-300)">"isSubscribed"</span>: <span style="color:var(--glow-500)">true</span>
+  },
+  <span style="color:var(--berry-300)">"message"</span>: <span style="color:var(--ok)">"channel fetched"</span>,
+  <span style="color:var(--berry-300)">"success"</span>: <span style="color:var(--glow-500)">true</span>
+}</pre>
+  <div class="mono muted" style="padding:0 30px 26px;font-size:15px">$lookup → $addFields → aggregatePaginate · JWT · Multer → Cloudinary</div>
+ </div>
+</div>`];
+
+/* 10 — This portfolio */
+P.portfolio = ['THIS PORTFOLIO · CMS', `
+<div style="position:relative;width:1400px;height:780px;transform:translateY(30px)">
+ <div class="win" style="position:absolute;left:0;top:0;width:900px;height:640px">
+  <div class="bar"><i></i><i></i><i></i><span>arbin.dev</span></div>
+  <div style="padding:60px 56px;position:relative">
+   <div style="position:absolute;right:40px;top:30px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(139,124,232,.55),transparent 70%)"></div>
+   <div class="pill g">Available for work</div>
+   <div class="disp" style="font-size:64px;font-weight:700;line-height:1.05;margin-top:22px">I build software<br/><span style="color:var(--glow-500)">that ships.</span></div>
+   <div style="display:flex;flex-direction:column;gap:12px;margin-top:26px;width:520px"><div class="line"></div><div class="line" style="width:80%"></div></div>
+   <div style="display:flex;gap:14px;margin-top:34px"><div style="padding:14px 26px;border-radius:999px;background:var(--glow-500);color:var(--ink-950);font-weight:600;font-size:17px">View work</div><div style="padding:14px 26px;border-radius:999px;border:1px solid rgba(231,220,196,.35);font-size:17px">Contact</div></div>
+  </div>
+ </div>
+ <div class="win" style="position:absolute;right:0;bottom:0;width:640px;height:500px">
+  <div class="bar"><i></i><i></i><i></i><span>/admin · projects</span></div>
+  <div style="display:flex;height:448px">
+   <div style="width:170px;padding:18px;border-right:1px solid rgba(169,156,245,.12);font-size:15px;line-height:2.3" class="muted">Hero<br/>About<br/><span style="color:var(--glow-400)">Projects</span><br/>Services<br/>Experience<br/>Messages</div>
+   <div style="flex:1;padding:18px">
+    ${['Ultron','Tempu','VIntuna','A11y Engine'].map((t,i)=>`<div class="card" style="display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:10px"><div style="width:52px;height:34px;border-radius:6px;background:linear-gradient(135deg,hsl(${250+i*30},50%,45%),hsl(${30+i*20},40%,40%))"></div><span style="font-size:16px">${t}</span><span class="pill ok" style="margin-left:auto;font-size:12px">live</span></div>`).join('')}
+    <div style="border:2px dashed rgba(169,156,245,.35);border-radius:12px;height:70px;display:flex;align-items:center;justify-content:center;font-size:15px" class="muted">Drop screenshots → Cloudinary</div>
+   </div>
+  </div>
+ </div>
+</div>`];
+
+/* 11 — Fundamentals */
+P.fundamentals = ['FUNDAMENTALS & PRACTICE', `
+<div style="display:grid;grid-template-columns:repeat(3,420px);grid-template-rows:330px 330px;gap:26px;transform:translateY(34px)">
+ <div class="win"><div class="bar"><i></i><i></i><i></i><span>Counter.jsx</span></div><pre class="mono" style="padding:20px 24px;font-size:16px;line-height:1.7;color:var(--mist-300)"><span style="color:var(--berry-300)">const</span> [n, setN] = <span style="color:var(--glow-500)">useState</span>(0);
+<span style="color:var(--berry-300)">return</span> (
+  &lt;button onClick={() =&gt;
+    setN(n + 1)}&gt;
+    clicked {n}
+  &lt;/button&gt;
+);</pre></div>
+ <div class="win"><div class="bar"><i></i><i></i><i></i><span>tic-tac-toe.js</span></div><div style="display:grid;grid-template-columns:repeat(3,70px);gap:10px;justify-content:center;padding:22px">${'XO X OXO'.split('').concat(['X']).map(c=>`<div class="card disp" style="height:70px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;color:${c==='X'?'var(--glow-500)':'var(--berry-300)'}">${c.trim()}</div>`).join('')}</div></div>
+ <div class="win"><div class="bar"><i></i><i></i><i></i><span>order.model.js</span></div><pre class="mono" style="padding:20px 24px;font-size:16px;line-height:1.7;color:var(--mist-300)">orderItems: [{
+  productId: { type: <span style="color:var(--glow-500)">ObjectId</span>,
+    ref: <span style="color:var(--ok)">'Product'</span> },
+  quantity: <span style="color:var(--glow-500)">Number</span>
+}],
+status: { enum: [<span style="color:var(--ok)">'PENDING'</span>,
+  <span style="color:var(--ok)">'DELIVERED'</span>] }</pre></div>
+ <div class="win"><div class="bar"><i></i><i></i><i></i><span>PostPolicy.php</span></div><pre class="mono" style="padding:20px 24px;font-size:16px;line-height:1.7;color:var(--mist-300)"><span style="color:var(--berry-300)">public function</span> <span style="color:var(--glow-500)">update</span>(
+  User $user, Post $post
+): bool {
+  <span style="color:var(--berry-300)">return</span> $user-&gt;id
+    === $post-&gt;user_id;
+}</pre></div>
+ <div class="win"><div class="bar"><i></i><i></i><i></i><span>rock-paper-scissors</span></div><div style="display:flex;justify-content:center;align-items:center;gap:22px;padding:40px 10px">${['✊','✋','✌️'].map((e,i)=>`<div class="card" style="width:96px;height:96px;display:flex;align-items:center;justify-content:center;font-size:48px;${i===1?'border-color:var(--glow-500);box-shadow:0 0 30px rgba(223,199,155,.35)':''}">${e}</div>`).join('')}</div><div class="disp" style="text-align:center;font-size:20px;color:var(--glow-400)">You win · 3 – 1</div></div>
+ <div class="win"><div class="bar"><i></i><i></i><i></i><span>TodoForm.jsx</span></div><div style="padding:22px 24px">${['Lift state up','Controlled inputs','Render lists with keys','useEffect cleanup'].map((t,i)=>`<div style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:17px"><span style="width:20px;height:20px;border-radius:6px;border:2px solid var(--berry-400);background:${i<2?'var(--berry-400)':'transparent'}"></span><span style="${i<2?'text-decoration:line-through;color:var(--mist-500)':''}">${t}</span></div>`).join('')}</div></div>
+</div>`];
+
+const key = new URLSearchParams(location.search).get('p');
+const [tag, html] = P[key];
+document.getElementById('tagtext').textContent = tag;
+document.getElementById('stage').innerHTML = html;
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+[
+  {
+    "_id": "6a8ef171d17a9e82aefd2848",
+    "title": "Bachelor of Science (Hons) in Information Technology",
+    "__v": 0,
+    "affiliation": "Affiliated with Lincoln University",
+    "createdAt": "2026-08-26T14:00:17.856Z",
+    "description": "Four-year honours degree covering programming fundamentals, data structures and algorithms, database systems, software engineering, operating systems, computer networks and web development, finished with a final-year project.",
+    "highlights": [
+      "Final-year project: VIntuna, a full-stack e-commerce platform with an AI chat widget, admin console and a server-side discount engine.",
+      "Database systems and data modelling — the relational grounding behind the PostgreSQL and MySQL work, and the reason schema design comes before code for me.",
+      "Data structures and algorithms, operating systems and computer networks — the fundamentals that make debugging a race condition or a retrieval pipeline tractable rather than guesswork.",
+      "Software engineering practice: requirements, version control, documentation and working to a spec rather than to a vibe."
+    ],
+    "institution": "Texas College of Management and IT",
+    "institutionUrl": "https://texascollege.edu.np/",
+    "isActive": true,
+    "kind": "degree",
+    "location": "Kathmandu, Nepal",
+    "order": 1,
+    "period": "Graduated 2026",
+    "status": "Graduated",
+    "techStack": "JavaScript, Python, PHP, MySQL, HTML, CSS",
+    "updatedAt": "2026-08-31T09:49:28.822Z",
+    "logoUrl": "/logos/texas-college-mark.png"
+  },
+  {
+    "_id": "6a8ef171d17a9e82aefd284a",
+    "title": "MERN Stack Training",
+    "__v": 0,
+    "affiliation": "",
+    "createdAt": "2026-08-26T14:00:17.856Z",
+    "description": "Intensive hands-on training across the MERN stack — MongoDB, Express, React and Node — building the API-plus-SPA pattern end to end rather than following along with a finished tutorial.",
+    "highlights": [
+      "Mongoose schema design: references versus embedding, indexes, and aggregation pipelines instead of over-fetching and filtering in Node.",
+      "Express APIs with JWT access and refresh tokens, httpOnly cookies, and middleware for auth, validation and error handling.",
+      "React with hooks, routing, controlled forms and lifted state, wired to a real API rather than mock data.",
+      "File uploads through Multer to Cloudinary, and the deploy-and-env discipline that comes with running the two halves separately."
+    ],
+    "institution": "Broadway Infosys",
+    "institutionUrl": "https://broadwayinfosys.com/",
+    "isActive": true,
+    "kind": "training",
+    "location": "Kathmandu, Nepal",
+    "order": 2,
+    "period": "2024",
+    "status": "Completed",
+    "techStack": "MongoDB, Express, React, Node.js, Mongoose, JWT, Cloudinary",
+    "updatedAt": "2026-08-31T09:49:28.823Z",
+    "logoUrl": "/logos/broadway-infosys-mark.png"
+  }
+]

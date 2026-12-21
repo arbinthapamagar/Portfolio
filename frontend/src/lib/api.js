@@ -42,8 +42,74 @@ export const unwrap = (response) => response?.data?.data;
 export const apiMessage = (error, fallback = 'Something went wrong') =>
     error?.response?.data?.message?.trim() || error?.message || fallback;
 
+/* ---------------- static mode ----------------
+   `npm run build:static` sets VITE_STATIC=true: the site then reads the JSON
+   files that `npm run export:data` wrote into public/data/ instead of calling
+   the API, so it can be hosted anywhere (GitHub Pages) with no server. */
+export const IS_STATIC = import.meta.env.VITE_STATIC === 'true';
+const BASE = import.meta.env.BASE_URL || '/';
+
+// files under public/ are stored as "/projects/x.jpg"; under a sub-path
+// (username.github.io/Portfolio/) they need that prefix
+const withBase = (value) => {
+    if (typeof value === 'string') {
+        return /^\/(projects|logos)\//.test(value) ? BASE + value.slice(1) : value;
+    }
+    if (Array.isArray(value)) return value.map(withBase);
+    if (value && typeof value === 'object') {
+        return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, withBase(v)]));
+    }
+    return value;
+};
+
+const staticCache = {};
+const readStatic = (name) => {
+    staticCache[name] ??= fetch(`${BASE}data/${name}.json`)
+        .then((r) => {
+            if (!r.ok) throw new Error(`Missing data/${name}.json`);
+            return r.json();
+        })
+        .then(withBase);
+    return staticCache[name];
+};
+
+const byId = (list, id) => {
+    const item = list.find((entry) => entry._id === id);
+    if (!item) {
+        const error = new Error('Not found');
+        error.response = { status: 404 };
+        throw error;
+    }
+    return item;
+};
+
+const staticApi = {
+    hero: () => readStatic('hero'),
+    about: () => readStatic('about'),
+    footer: () => readStatic('footer'),
+    services: () => readStatic('services'),
+    clients: () => readStatic('clients'),
+    projects: () => readStatic('projects'),
+    project: (id) => readStatic('projects').then((list) => byId(list, id)),
+    experience: () => readStatic('experience'),
+    experienceItem: (id) => readStatic('experience').then((list) => byId(list, id)),
+    education: () => readStatic('education'),
+    testimonials: () => readStatic('testimonials'),
+    headings: () => readStatic('headings'),
+    // no server to receive it: hand the message to the visitor's mail app
+    sendContact: async ({ name = '', email = '', subject = '', message = '' }) => {
+        const footer = await readStatic('footer');
+        if (!footer?.email) throw new Error('No contact email is set');
+        const body = `${message}\n\n— ${name}${email ? ` <${email}>` : ''}`;
+        window.location.href = `mailto:${footer.email}?subject=${encodeURIComponent(
+            subject || 'Hello from your portfolio'
+        )}&body=${encodeURIComponent(body)}`;
+        return {};
+    },
+};
+
 /* ---------------- public reads ---------------- */
-export const publicApi = {
+const liveApi = {
     hero: () => api.get('/hero/getHero').then(unwrap),
     about: () => api.get('/about/getAbout').then(unwrap),
     footer: () => api.get('/footer/getFooter').then(unwrap),
@@ -60,6 +126,8 @@ export const publicApi = {
     headings: () => api.get('/sectionHeading/getSectionHeading').then((r) => unwrap(r)?.headings ?? {}),
     sendContact: (payload) => api.post('/contact/contact-us', payload).then(unwrap),
 };
+
+export const publicApi = IS_STATIC ? staticApi : liveApi;
 
 /* ---------------- admin ---------------- */
 export const adminApi = {

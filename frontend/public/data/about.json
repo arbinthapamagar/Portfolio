@@ -1,0 +1,58 @@
+{
+  "_id": "6a8ed16e0ea2dfe2d688c210",
+  "title": "Software developer — backend-leaning, agentic AI and RAG",
+  "description": "I build web platforms end to end - REST APIs with JWT auth, media pipelines on Cloudinary, and the React interfaces on top of them. I care about clean data models and code the next person can actually read.",
+  "mission": "Ship things that are fast, well-structured, and boring to maintain.",
+  "headingLine1": "Who I",
+  "headingLine2": "am.",
+  "ctaLabel": "Download resume",
+  "ctaNote": "PDF - updated 2026",
+  "titleHe": "",
+  "descriptionHe": "",
+  "missionHe": "",
+  "headingLine1He": "",
+  "headingLine2He": "",
+  "ctaLabelHe": "",
+  "ctaNoteHe": "",
+  "resumeUrl": "",
+  "resumeId": "",
+  "photo": "",
+  "photoId": "",
+  "isActive": true,
+  "stats": [],
+  "tickerItems": [
+    {
+      "text": "React",
+      "textHe": "",
+      "_id": "6a8ed16e0ea2dfe2d688c214"
+    },
+    {
+      "text": "Node.js",
+      "textHe": "",
+      "_id": "6a8ed16e0ea2dfe2d688c215"
+    },
+    {
+      "text": "Express",
+      "textHe": "",
+      "_id": "6a8ed16e0ea2dfe2d688c216"
+    },
+    {
+      "text": "MongoDB",
+      "textHe": "",
+      "_id": "6a8ed16e0ea2dfe2d688c217"
+    },
+    {
+      "text": "Tailwind",
+      "textHe": "",
+      "_id": "6a8ed16e0ea2dfe2d688c218"
+    },
+    {
+      "text": "Cloudinary",
+      "textHe": "",
+      "_id": "6a8ed16e0ea2dfe2d688c219"
+    }
+  ],
+  "createdAt": "2026-08-26T11:43:42.442Z",
+  "updatedAt": "2026-08-31T09:49:28.824Z",
+  "__v": 0
+}

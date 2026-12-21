@@ -65,6 +65,21 @@ function WorkingWith({ items, className = '' }) {
     );
 }
 
+/* icon tile in the glance list: the company / institution logo when one is
+   set (on white, so any logo colours read), otherwise the plain icon */
+function GlanceIcon({ logo, alt, tint, children }) {
+    if (logo) {
+        return (
+            <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-xl bg-white p-1">
+                <img src={logo} alt={alt || ''} loading="lazy" className="h-full w-full object-contain" />
+            </span>
+        );
+    }
+    return (
+        <span className={`mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl ${tint}`}>{children}</span>
+    );
+}
+
 /* the facts that used to stand in for a missing portrait now sit under every
    portrait instead — a photo and "currently / education / based in" answer
    different questions, and losing the second one to upload the first was a
@@ -85,9 +100,9 @@ function AtAGlance({ currentRole, degree, location, topStack }) {
             <dl className="mt-6 flex flex-col gap-5">
                 {currentRole && (
                     <div className="flex gap-3.5">
-                        <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-glow-500/15 text-glow-300">
+                        <GlanceIcon logo={currentRole.logoUrl} alt={currentRole.company} tint="bg-glow-500/15 text-glow-300">
                             <Briefcase className="h-4 w-4" />
-                        </span>
+                        </GlanceIcon>
                         <div className="min-w-0">
                             <dt className="font-mono text-[10px] tracking-widest text-mist-600 uppercase">
                                 Currently
@@ -118,9 +133,9 @@ function AtAGlance({ currentRole, degree, location, topStack }) {
 
                 {degree && (
                     <div className="flex gap-3.5">
-                        <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-berry-400/15 text-berry-300">
+                        <GlanceIcon logo={degree.logoUrl} alt={degree.institution} tint="bg-berry-400/15 text-berry-300">
                             <GraduationCap className="h-4 w-4" />
-                        </span>
+                        </GlanceIcon>
                         <div className="min-w-0">
                             <dt className="font-mono text-[10px] tracking-widest text-mist-600 uppercase">
                                 Education

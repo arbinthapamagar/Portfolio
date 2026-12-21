@@ -113,7 +113,11 @@ export default function ExperienceDetail() {
                     <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-mist-500">
                         {entry.company && (
                             <span className="inline-flex items-center gap-2">
-                                <Building2 className="h-4 w-4 text-glow-400/80" />
+                                {entry.logoUrl ? (
+                                    <img src={entry.logoUrl} alt="" loading="lazy" className="h-6 w-6 rounded-md bg-white object-contain p-0.5" />
+                                ) : (
+                                    <Building2 className="h-4 w-4 text-glow-400/80" />
+                                )}
                                 {entry.companyUrl ? (
                                     <a
                                         href={entry.companyUrl}

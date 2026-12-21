@@ -1,0 +1,15 @@
+{
+  "_id": "6a8ed16e0ea2dfe2d688c20f",
+  "title": "Arbeen Thapa Magar",
+  "subtitle": "Software developer building agentic AI, RAG systems and web platforms with Node, React and Python.",
+  "buttonText": "View my work",
+  "buttonLink": "#projects",
+  "badgeImage1": "",
+  "badgeImage2": "",
+  "isActive": true,
+  "createdAt": "2026-08-26T11:43:42.431Z",
+  "updatedAt": "2026-08-31T09:49:28.825Z",
+  "__v": 0,
+  "photo": "https://res.cloudinary.com/duf0lemv8/image/upload/v1788164089/u8s54cwdfpg4eo2eoro4.png",
+  "photoId": "u8s54cwdfpg4eo2eoro4"
+}

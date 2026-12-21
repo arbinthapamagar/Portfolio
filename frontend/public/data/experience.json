@@ -1,0 +1,208 @@
+[
+  {
+    "_id": "6a954c02f1a00885df8c30fe",
+    "title": "Software Developer",
+    "__v": 0,
+    "company": "Matat Technology",
+    "companyUrl": "https://matat.co.il/",
+    "createdAt": "2026-08-31T09:40:18.728Z",
+    "current": true,
+    "description": "Matat builds and runs e-commerce software for Israeli merchants — Shopify and Wix apps, a multi-carrier shipping backend, and a loyalty platform. I work across that portfolio in Laravel and Vue on one side and Remix and React on the other, mostly on merchant-facing features and the settings and diagnostics that sit around them.",
+    "featured": true,
+    "highlights": [],
+    "imageId": "",
+    "imageUrl": "",
+    "liveUrl": "",
+    "location": "Kathmandu, Nepal",
+    "order": 1,
+    "period": "Jul 2026 – Present",
+    "products": [
+      {
+        "name": "TextMe",
+        "url": "https://textme.co.il",
+        "summary": "SMS marketing and back-in-stock notifications for Shopify and Wix stores. Laravel with Sanctum behind, Vue 3 and TypeScript in front.",
+        "highlights": [
+          "Took back-in-stock notifications from store-wide to per-variant, so a merchant can arm alerts on a single size or colour instead of the whole product.",
+          "Fixed restock scope settings silently persisting \"all variants\" — the save reported success while quietly discarding the narrower choice the merchant had just made.",
+          "Added collapsible variant rows and variant images to the product picker, so a 40-variant product stopped burying the rest of the page.",
+          "Rewrote the restock-notification block help text after watching people misread when the back-in-stock form actually appears.",
+          "Added a store-wide export of restock subscribers with filters: built in the background, stored in S3 and emailed as a download link that expires after seven days, in Hebrew or English.",
+          "Made restock SMS links open the exact variant the customer subscribed to, and leave off ?variant= for products that only have the default variant."
+        ],
+        "_id": "6a954e287f886def80ae2e49"
+      },
+      {
+        "name": "ShipOS",
+        "url": "https://shipos.co.il",
+        "summary": "Multi-carrier shipping backend that creates shipments for WooCommerce, Shopify and Wix stores and dispatches them to Israeli carriers.",
+        "highlights": [
+          "Surfaced the ShipOS server IPs in the ip_blocked warning — merchants whose host firewalled our callbacks previously saw a dead integration with nothing to whitelist.",
+          "Put branch-pickup package requirements into settings, so carrier constraints show before a merchant enables the option rather than after a shipment is rejected.",
+          "Worked inside deliberately cache-and-lock-protected shipment creation on all four entry points, where weakening the guard reintroduces a duplicate-shipment race with real carrier charges attached.",
+          "Rebuilt the customer tracking page to show each carrier's real statuses (HFD, Run Software) behind a per-carrier setting, and made sure a returned or cancelled parcel can never show as delivered.",
+          "Fixed address parsing for the YDM carrier: read the street a buyer typed on the second address line, keep the house letter, and keep apartment text and \"פרטי\" (private house) out of the street.",
+          "Made the checkout address lookup reject Geoapify results outside the buyer's city, and cut apartment, floor and entrance off the street line sent to Run Software.",
+          "Wrote the merchant user guide in English and Hebrew with real screenshots, and wired every app screen's Help button to open the guide on that page's chapter, built from Polaris components.",
+          "Set the thermal shipping label to the full 100 mm width, with regression tests so the layout cannot drift back.",
+          "In the WooCommerce plugin, pickup points now load as the map moves and show the nearest points for a town with none, and the pickup method can be hidden by shipping class or order weight."
+        ],
+        "_id": "6a954e287f886def80ae2e4a"
+      },
+      {
+        "name": "Kedem Spa",
+        "url": "https://kedemspahouse.com",
+        "summary": "Embedded Shopify app (Remix, Polaris, App Bridge) that turns gift-voucher orders into PDF vouchers and delivers them — a Remix server that enqueues and a pg-boss worker that sends.",
+        "highlights": [
+          "Added S3 storage for generated voucher PDFs, so a voucher stays retrievable instead of existing only as an email attachment.",
+          "Added SMS delivery alongside email, so a recipient with a phone number and no inbox still receives their voucher.",
+          "Allowed staff to send an SMS manually regardless of opt-in — the automatic path respects consent, but support needed a deliberate override for customers who had asked directly.",
+          "Made the voucher balance line dynamic, so the PDF shows the real remaining balance rather than the original face value.",
+          "Added order cancellation with per-channel and per-item control and deferred scheduled vouchers, and cancel retried vouchers when the order is refunded.",
+          "Added two-way voucher sync between Shopify and EasyBizy, with per-branch API credentials and a Test Connection that really checks them.",
+          "Made sending reliable: retry EasyBizy 409 conflicts, reuse one Chromium for PDFs, retry failed PDF and email sends, and let a failed email resend at its original scheduled time.",
+          "Sent retried and resent voucher emails to the recipient instead of the buyer."
+        ],
+        "_id": "6a954e287f886def80ae2e4b"
+      },
+      {
+        "name": "BeautyJaffa",
+        "url": "https://beautyspa-jaffa.com",
+        "summary": "The second storefront on the same voucher platform, where recipient details arrive as Hebrew-named line-item properties on the Shopify order.",
+        "highlights": [
+          "Reworked recipient extraction so the Hebrew line-item properties map correctly onto the voucher fields.",
+          "Handled the self-purchase case: a customer buying for themselves leaves the recipient fields empty, which previously produced a voucher addressed to nobody.",
+          "Read the Hebrew scheduling fields (מועד שליחה / זמן פגישה) so a voucher goes out when the buyer asked for it.",
+          "Added a \"buy for me\" voucher design and per-branch logos on the voucher PDF."
+        ],
+        "_id": "6a954e287f886def80ae2e4c"
+      },
+      {
+        "name": "MYLO Loyalty Club",
+        "url": "",
+        "summary": "Modular Laravel loyalty platform for retail businesses, with a JSON-schema-validated per-business settings layer and a Vue storefront widget.",
+        "highlights": [
+          "Fixed the loyalty banner rendering left-to-right on Hebrew storefronts — the \"Log in now\" link now inherits RTL direction, so the call to action reads correctly for the store's actual customers."
+        ],
+        "_id": "6a954e287f886def80ae2e4d"
+      }
+    ],
+    "techStack": "Laravel, PHP, Vue, TypeScript, Remix, React, Node.js, Prisma, PostgreSQL, MySQL, Shopify, WooCommerce, Wix, AWS S3, Docker",
+    "updatedAt": "2026-08-31T09:49:28.814Z",
+    "logoUrl": "/logos/matat-mark.png"
+  },
+  {
+    "_id": "6a954c02f1a00885df8c3100",
+    "title": "Software Developer Intern",
+    "__v": 0,
+    "company": "Matat Technology",
+    "companyUrl": "https://matat.co.il/",
+    "createdAt": "2026-08-31T09:40:18.732Z",
+    "current": false,
+    "description": "The internship that led into the developer role: learning a production Laravel and Vue codebase from the inside, working to real tickets against real merchant data rather than to a tutorial.",
+    "featured": true,
+    "highlights": [
+      "Worked inside an existing production codebase — reading it, tracing a feature end to end, and changing it without breaking the parts already in merchants' hands.",
+      "Picked up the team's working practice: branches and pull requests, code review, and shipping in small reviewable pieces.",
+      "Moved from supervised fixes to owning merchant-facing features, which is what turned the internship into the developer role above."
+    ],
+    "imageId": "",
+    "imageUrl": "",
+    "liveUrl": "",
+    "location": "Kathmandu, Nepal",
+    "order": 2,
+    "period": "",
+    "products": [],
+    "techStack": "Laravel, PHP, Vue, JavaScript, MySQL, Git",
+    "updatedAt": "2026-08-31T09:49:28.819Z",
+    "logoUrl": "/logos/matat-mark.png"
+  },
+  {
+    "_id": "6a953cf5f1a00885df8c2f64",
+    "title": "Admin Officer — Documentation",
+    "__v": 0,
+    "company": "Kalinchok Manpower",
+    "companyUrl": "",
+    "createdAt": "2026-08-31T08:36:05.520Z",
+    "current": false,
+    "description": "A foreign-employment recruitment agency, where every placement is a paper trail: demand letters, labour approvals, medicals, insurance, visas and tickets, each with its own issuing office and its own deadline. I ran the documentation side of that pipeline for outgoing candidates. Alongside the paperwork I was the office's designer, editor and tech support.",
+    "featured": true,
+    "highlights": [
+      "Prepared and checked candidate files end to end — passport, contract, medical report, insurance and visa paperwork — before submission, so files were not returned over a missing page.",
+      "Compiled demand letters, job agreements and labour-approval submissions, and tracked each one through to approval rather than filing and hoping.",
+      "Kept the applicant register current — stage, outstanding document, next deadline — so anyone could say where a candidate stood without opening the cabinet.",
+      "Sequenced medical, insurance, embassy and ticketing steps in the order they actually depend on, instead of stalling on a step booked too early.",
+      "Handled the agency's routine correspondence and kept the filing system fit for audit and repeat verification requests.",
+      "Designed the agency's graphics — vacancy posters, notices and social-media posts — and edited the photos and short videos used to promote openings.",
+      "Provided the office's technical support: setting up and troubleshooting computers, printers and software so daily work did not stall."
+    ],
+    "imageId": "",
+    "imageUrl": "",
+    "liveUrl": "",
+    "location": "Kathmandu, Nepal",
+    "order": 3,
+    "period": "",
+    "techStack": "Documentation, Correspondence, Record Keeping, MS Excel, MS Word, Graphic Design, Photo Editing, Video Editing, Technical Support",
+    "updatedAt": "2026-08-31T09:49:28.819Z",
+    "logoUrl": "/logos/kalinchok-manpower-mark.png",
+    "products": []
+  },
+  {
+    "_id": "6a953cf5f1a00885df8c2f66",
+    "title": "Admin Officer — Quotations & Tenders",
+    "__v": 0,
+    "company": "Kalinchok Security Pvt. Ltd.",
+    "companyUrl": "https://ksecurity.com.np/",
+    "createdAt": "2026-08-31T08:36:05.522Z",
+    "current": false,
+    "description": "A manned-guarding company that wins its work by bid. I prepared the quotations and tender submissions behind that — costing a deployment, assembling the legal documents a bid has to carry, and getting it in before the deadline closed. Alongside the bids I handled the company's graphic design, photo and video editing, and technical support.",
+    "featured": true,
+    "highlights": [
+      "Built service quotations from post counts, shift patterns and duty hours, so a price reflected the deployment it was actually paying for.",
+      "Assembled tender and bid documents — company registration, PAN/VAT, tax clearance, experience certificates and rate sheets — and filed them against published deadlines.",
+      "Tracked tender notices for relevant contracts and flagged the ones worth bidding, closing date attached.",
+      "Maintained client contracts, renewal dates and guard deployment records, and raised monthly invoices from attendance.",
+      "Ran day-to-day office administration: correspondence, filing, and the paperwork that follows a contract once it is won.",
+      "Designed company graphics — notices, posters and social-media posts — and edited the photos and short videos used for its promotion.",
+      "Provided the office's technical support: setting up and troubleshooting computers, printers and software so daily work did not stall."
+    ],
+    "imageId": "",
+    "imageUrl": "",
+    "liveUrl": "",
+    "location": "Kathmandu, Nepal",
+    "order": 4,
+    "period": "",
+    "techStack": "Tender Preparation, Quotations, Invoicing, Record Keeping, MS Excel, Graphic Design, Photo Editing, Video Editing, Technical Support",
+    "updatedAt": "2026-08-31T09:49:28.820Z",
+    "logoUrl": "/logos/kalinchok-security-mark.png",
+    "products": []
+  },
+  {
+    "_id": "6a954e28f1a00885df8c3278",
+    "title": "Admin Officer",
+    "__v": 0,
+    "company": "Sherpa Adventure Gear",
+    "companyUrl": "https://www.sherpaadventuregear.com/",
+    "createdAt": "2026-08-31T09:49:28.821Z",
+    "current": false,
+    "description": "An outdoor-apparel brand selling through dealers inside Nepal and overseas. I handled the purchase-order and dispatch side of that: raising the orders, getting them out through the couriers, and keeping dealers and the warehouse talking to each other.",
+    "featured": true,
+    "highlights": [
+      "Prepared and processed purchase orders for overseas dealers and for dealers inside Nepal, checking styles, quantities and rates before an order went out rather than after it was queried.",
+      "Booked and tracked courier consignments, and prepared the dispatch paperwork each shipment had to travel with.",
+      "Coordinated between dealers, the warehouse and production on order status, so a dealer chasing a delivery got an answer instead of being passed around.",
+      "Kept purchase-order and dispatch records current — placed, in transit, delivered, pending — so the state of an order did not depend on who you asked.",
+      "Followed up on outstanding orders and courier delays while there was still time to re-book or resequence around them.",
+      "Worked with outsourcing vendors on job orders and reconciled issued against returned quantities on receipt."
+    ],
+    "imageId": "",
+    "imageUrl": "",
+    "liveUrl": "",
+    "location": "Kathmandu, Nepal",
+    "order": 5,
+    "period": "",
+    "products": [],
+    "techStack": "Purchase Orders, Courier Coordination, Dealer Coordination, Record Keeping, MS Excel",
+    "updatedAt": "2026-08-31T09:49:28.821Z",
+    "logoUrl": "/logos/sherpa-adventure-gear-mark.png"
+  }
+]

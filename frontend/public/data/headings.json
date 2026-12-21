@@ -1,0 +1,38 @@
+{
+  "projects": {
+    "_id": "6a8ed16ed17a9e82aefd0c3f",
+    "section": "projects",
+    "__v": 0,
+    "createdAt": "2026-08-26T11:43:42.497Z",
+    "label": "Work",
+    "subtitle": "A few things I have built end to end.",
+    "titleHighlight": "projects.",
+    "titlePlain": "Selected",
+    "titlePlainHe": "",
+    "updatedAt": "2026-08-26T11:43:42.497Z"
+  },
+  "skills": {
+    "_id": "6a8ed16ed17a9e82aefd0c42",
+    "section": "skills",
+    "__v": 0,
+    "createdAt": "2026-08-26T11:43:42.506Z",
+    "label": "Stack",
+    "subtitle": "The tools I reach for day to day.",
+    "titleHighlight": "work with.",
+    "titlePlain": "What I",
+    "titlePlainHe": "",
+    "updatedAt": "2026-08-26T11:43:42.506Z"
+  },
+  "contact": {
+    "_id": "6a8ed16ed17a9e82aefd0c45",
+    "section": "contact",
+    "__v": 0,
+    "createdAt": "2026-08-26T11:43:42.512Z",
+    "label": "Contact",
+    "subtitle": "Got a project or a role? Send it over.",
+    "titleHighlight": "something.",
+    "titlePlain": "Let us build",
+    "titlePlainHe": "",
+    "updatedAt": "2026-08-26T11:43:42.512Z"
+  }
+}

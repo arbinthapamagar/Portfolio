@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "export:data": "node scripts/export-data.mjs",
+    "build:static": "VITE_STATIC=true vite build && node scripts/copy-404.mjs",
+    "preview:static": "vite preview"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.4",

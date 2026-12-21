@@ -6,6 +6,7 @@ const FIELDS = [
     { name: 'institution', label: 'Institution', placeholder: 'Texas College of Management and IT' },
     { name: 'affiliation', label: 'Affiliation', placeholder: 'Affiliated with Lincoln University' },
     { name: 'institutionUrl', label: 'Institution link', type: 'url' },
+    { name: 'logoUrl', label: 'Institution logo', placeholder: '/logos/texas-college-mark.png', hint: 'Square image link — replaces the icon in the About card' },
     { name: 'period', label: 'Period', placeholder: 'Graduated 2026' },
     { name: 'location', label: 'Location', placeholder: 'Kathmandu, Nepal' },
     { name: 'kind', label: 'Kind', placeholder: 'degree', hint: 'degree, training or certification — picks the icon' },

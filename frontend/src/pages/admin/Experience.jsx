@@ -5,6 +5,7 @@ const FIELDS = [
     { name: 'title', label: 'Role', required: true, placeholder: 'Software Developer — Matat Technology' },
     { name: 'company', label: 'Company', placeholder: 'Matat' },
     { name: 'companyUrl', label: 'Company link', type: 'url', placeholder: 'https://matat.co.il/' },
+    { name: 'logoUrl', label: 'Company logo', placeholder: '/logos/matat-mark.png', hint: 'Square image link — replaces the icon in the About card' },
     { name: 'period', label: 'Period', placeholder: 'Jul – Aug 2026' },
     { name: 'location', label: 'Location', placeholder: 'Kathmandu, Nepal' },
     { name: 'liveUrl', label: 'Product link', type: 'url' },

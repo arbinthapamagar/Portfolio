@@ -5,6 +5,7 @@ import { SiteDataProvider } from './context/SiteDataContext';
 import Loader from './components/ui/Loader';
 import PublicLayout from './components/layout/PublicLayout';
 import Home from './pages/Home';
+import { IS_STATIC } from './lib/api';
 
 // the admin bundle is only needed once you sign in
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
@@ -60,7 +61,8 @@ const Fallback = (
 
 export default function App() {
     return (
-        <BrowserRouter>
+        // basename lets the same build live under a sub-path (GitHub Pages)
+        <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
             <AuthProvider>
                 <SiteDataProvider>
                     <ScrollToTop />
@@ -77,21 +79,26 @@ export default function App() {
                                 <Route path="/experience/:id" element={<ExperienceDetail />} />
                             </Route>
 
-                            <Route path="/admin/login" element={<Login />} />
-                            <Route path="/admin" element={<AdminLayout />}>
-                                <Route index element={<Dashboard />} />
-                                <Route path="hero" element={<AdminHero />} />
-                                <Route path="about" element={<AdminAbout />} />
-                                <Route path="skills" element={<AdminSkills />} />
-                                <Route path="projects" element={<AdminProjects />} />
-                                <Route path="experience" element={<AdminExperience />} />
-                                <Route path="education" element={<AdminEducation />} />
-                                <Route path="testimonials" element={<AdminTestimonials />} />
-                                <Route path="clients" element={<AdminClients />} />
-                                <Route path="headings" element={<AdminHeadings />} />
-                                <Route path="footer" element={<AdminFooter />} />
-                                <Route path="messages" element={<AdminMessages />} />
-                            </Route>
+                            {/* the admin needs the API, so a static build leaves it out */}
+                            {!IS_STATIC && (
+                                <>
+                                <Route path="/admin/login" element={<Login />} />
+                                <Route path="/admin" element={<AdminLayout />}>
+                                    <Route index element={<Dashboard />} />
+                                    <Route path="hero" element={<AdminHero />} />
+                                    <Route path="about" element={<AdminAbout />} />
+                                    <Route path="skills" element={<AdminSkills />} />
+                                    <Route path="projects" element={<AdminProjects />} />
+                                    <Route path="experience" element={<AdminExperience />} />
+                                    <Route path="education" element={<AdminEducation />} />
+                                    <Route path="testimonials" element={<AdminTestimonials />} />
+                                    <Route path="clients" element={<AdminClients />} />
+                                    <Route path="headings" element={<AdminHeadings />} />
+                                    <Route path="footer" element={<AdminFooter />} />
+                                    <Route path="messages" element={<AdminMessages />} />
+                                </Route>
+                                </>
+                            )}
 
                             <Route path="*" element={<NotFound />} />
                         </Routes>

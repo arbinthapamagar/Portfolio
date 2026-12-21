@@ -20,6 +20,12 @@ const educationSchema = new mongoose.Schema(
             default: '',
             trim: true,
         },
+        // small company / institution logo shown in the About "at a glance" card
+        logoUrl: {
+            type: String,
+            default: '',
+            trim: true,
+        },
         institutionUrl: {
             type: String,
             default: '',

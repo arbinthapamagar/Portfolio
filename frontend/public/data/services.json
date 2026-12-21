@@ -1,0 +1,185 @@
+[
+  {
+    "_id": "6a8edf23d17a9e82aefd17fd",
+    "title": "Core — JavaScript & Node",
+    "__v": 0,
+    "createdAt": "2026-08-26T12:42:11.767Z",
+    "description": "Where most of my work lives.",
+    "icon": "zap",
+    "isActive": true,
+    "items": [
+      "JavaScript",
+      "Node.js",
+      "Express",
+      "REST APIs",
+      "JWT Auth",
+      "TypeScript"
+    ],
+    "order": 1,
+    "updatedAt": "2026-08-31T09:49:28.810Z",
+    "details": "Every production system on this site is a Node service: Express on top of Mongoose, JWT access/refresh rotation with httpOnly cookies, Multer-to-Cloudinary uploads, and a layered apiError / apiResponse / asyncHandler convention so every route succeeds and fails in one predictable shape. On the query side I lean on aggregation pipelines rather than over-fetching and slicing in Node. TypeScript where the surface is worth typing — the accessibility engine is entirely TS.",
+    "highlights": [
+      "Express + Mongoose APIs with JWT access/refresh rotation — the pattern behind this portfolio and VIntuna.",
+      "Aggregation-pipeline pagination via mongoose-aggregate-paginate-v2, so joins and filtering happen in the database rather than in Node.",
+      "A layered apiError / apiResponse / asyncHandler convention so every route has one success shape and one failure shape.",
+      "TypeScript end to end on the accessibility engine: a Playwright + axe-core CLI with typed rule, standard and report modules."
+    ]
+  },
+  {
+    "_id": "6a8ee8f5d17a9e82aefd1f18",
+    "title": "AI, Agents & RAG",
+    "__v": 0,
+    "createdAt": "2026-08-26T13:24:05.850Z",
+    "description": "Agentic systems and retrieval, built end to end.",
+    "details": "I build agentic and retrieval systems from the pipeline up rather than calling one endpoint. On the agent side: LangGraph ReAct loops with tool routing, confirmation gating on destructive tools, and layered memory (episodic in SQLite, a knowledge graph, and durable facts extracted off the hot path). On the retrieval side: a staged pipeline — contextualize, classify intent, expand into query variants, MMR retrieve, rerank, assemble, then answer — with per-intent k and character budgets, and a relevance floor so an off-topic question cites nothing instead of guessing. Embeddings stay local on Ollama so switching the chat provider never means re-embedding the store; chat itself is provider-switchable between Anthropic, Gemini and local models, with key and model rotation on quota errors.",
+    "icon": "sparkles",
+    "isActive": true,
+    "items": [
+      "LangChain",
+      "LangGraph",
+      "ChromaDB",
+      "Ollama",
+      "FastAPI",
+      "Anthropic API",
+      "Gemini"
+    ],
+    "order": 2,
+    "updatedAt": "2026-08-31T09:49:28.810Z",
+    "highlights": [
+      "Ultron: a LangGraph ReAct agent wired to ~60 tool modules, with confirmation gating on the destructive ones.",
+      "A seven-stage RAG pipeline — contextualize, classify intent, expand, MMR retrieve, rerank, assemble, answer — with per-intent k and character budgets.",
+      "A relevance floor tuned to the embedder's own score distribution, so an off-topic question cites nothing instead of inventing an answer.",
+      "Measured retrieval per language and found nomic-embed-text scoring higher on Hebrew while returning recall@1 of 0/8; moved to bge-m3.",
+      "Provider-switchable chat (Anthropic, Gemini, local Ollama) with key and model rotation on quota errors, while embeddings stay local so the store never needs re-embedding."
+    ]
+  },
+  {
+    "_id": "6a8ed16e0ea2dfe2d688c21a",
+    "title": "Frontend",
+    "description": "Interfaces that feel fast.",
+    "icon": "code",
+    "items": [
+      "React",
+      "React Native",
+      "Tailwind CSS",
+      "Vite",
+      "Motion",
+      "HTML",
+      "CSS"
+    ],
+    "order": 3,
+    "isActive": true,
+    "createdAt": "2026-08-26T11:43:42.456Z",
+    "updatedAt": "2026-08-31T09:49:28.811Z",
+    "__v": 0,
+    "details": "React with Vite, Tailwind for the system, and Motion for anything that moves — scroll-linked parallax, shared-layout transitions, staggered reveals, pointer-tracked tilt. I care about the boring parts too: route-level code splitting, one data fetch shared across pages instead of per-route refetching, and respecting prefers-reduced-motion on a site this animation-heavy. React Native for the Tempu driver and rider apps.",
+    "highlights": [
+      "This site: route-level code splitting, one shared data fetch across pages, and scroll-linked hero motion.",
+      "Shared-layout transitions, staggered reveals and pointer-tracked 3D tilt with Motion — with prefers-reduced-motion respected.",
+      "Bilingual Hebrew/English interfaces where RTL is a layout requirement, not a text direction afterthought.",
+      "React Native for the Tempu driver and rider apps, and Vue 3 with shadcn-vue on TextMe."
+    ]
+  },
+  {
+    "_id": "6a8ed16e0ea2dfe2d688c21c",
+    "title": "Databases",
+    "description": "Modelling, queries and migrations.",
+    "icon": "database",
+    "items": [
+      "MongoDB",
+      "Mongoose",
+      "PostgreSQL",
+      "MySQL",
+      "Prisma",
+      "SQLite"
+    ],
+    "order": 4,
+    "isActive": true,
+    "createdAt": "2026-08-26T11:43:42.469Z",
+    "updatedAt": "2026-08-31T09:49:28.812Z",
+    "__v": 0,
+    "details": "Mostly MongoDB via Mongoose, where the interesting work is schema design: references versus embedding, what deserves its own collection, and which indexes the real query patterns need. Tempu was the test of that — trips, bidding, drivers, suppliers, wallets, withdrawals and support tickets across 25+ collections, with status history kept as its own records rather than a mutable field so a trip can actually be traced. Relational work in PostgreSQL and MySQL, Prisma where the schema should be the source of truth, and SQLite for local single-file stores.",
+    "highlights": [
+      "Tempu: 25+ Mongoose collections covering trips, bidding, drivers, wallets and support, with status history kept as records rather than a mutable field.",
+      "Schema design as the first step — references versus embedding, and indexes chosen from the real query patterns.",
+      "Relational work in PostgreSQL and MySQL, including Prisma-backed Shopify session storage.",
+      "SQLite for local single-file stores — the episodic memory layer in Ultron and the accessibility engine's scan ledger."
+    ]
+  },
+  {
+    "_id": "6a8edf23d17a9e82aefd1801",
+    "title": "E-commerce",
+    "__v": 0,
+    "createdAt": "2026-08-26T12:42:11.771Z",
+    "description": "Storefronts and platform apps.",
+    "icon": "box",
+    "isActive": true,
+    "items": [
+      "Shopify",
+      "WooCommerce",
+      "Shopify GraphQL API",
+      "Polaris",
+      "App Bridge"
+    ],
+    "order": 5,
+    "updatedAt": "2026-08-31T09:49:28.812Z",
+    "details": "Embedded Shopify apps on the React Router template: OAuth install, Prisma-backed session storage, typed GraphQL Admin API queries with codegen, and Polaris plus App Bridge so navigation, toasts and modals behave natively inside the admin iframe. Beyond the platform, I have built storefronts from scratch — catalog, cart, checkout, orders and a server-authoritative discount engine — plus WooCommerce work, and a scanner that can tell a merchant whether a defect came from their theme or an installed app.",
+    "highlights": [
+      "Embedded Shopify apps on the React Router and Remix templates with Polaris and App Bridge, so navigation and modals behave natively in the admin iframe.",
+      "Typed GraphQL Admin API queries with codegen keeping the types honest against the schema.",
+      "A Shopify voucher pipeline: webhook enqueues, a pg-boss worker generates the PDF with Puppeteer and delivers by SES or SMS, with order tags for idempotency.",
+      "WooCommerce plugin work — shipment creation, order import and delivery-slip generation.",
+      "A storefront scanner that diffs server HTML against the rendered DOM to tell a merchant whether a defect came from their theme or an installed app."
+    ]
+  },
+  {
+    "_id": "6a8ee8f5d17a9e82aefd1f1d",
+    "title": "Python, PHP & Laravel",
+    "__v": 0,
+    "createdAt": "2026-08-26T13:24:05.853Z",
+    "description": "Beyond the JavaScript stack.",
+    "details": "Python is where the AI work lives — FastAPI services, LangChain/LangGraph, local model orchestration. PHP and Laravel came from deliberately building inside a classic MVC framework instead of the SPA-plus-API pattern I default to: Eloquent relationships rather than hand-joined queries, resource controllers and route middleware, and Blade composition. Worth it for knowing what a framework gives you for free versus what I had been rebuilding by hand.",
+    "icon": "terminal",
+    "isActive": true,
+    "items": [
+      "Python",
+      "PHP",
+      "Laravel",
+      "Blade"
+    ],
+    "order": 6,
+    "updatedAt": "2026-08-31T09:49:28.813Z",
+    "highlights": [
+      "Python for the AI layer: FastAPI services, LangChain and LangGraph, and local model orchestration on Ollama.",
+      "Laravel across four production products at Matat — ShipOS, TextMe, MYLO and the voucher apps.",
+      "Eloquent relationships, resource controllers and route middleware instead of the hand-rolled equivalents I had been writing in Express.",
+      "Blade component composition, and a Laravel storefront built from scratch."
+    ]
+  },
+  {
+    "_id": "6a8edf23d17a9e82aefd1807",
+    "title": "Tools & infra",
+    "__v": 0,
+    "createdAt": "2026-08-26T12:42:11.773Z",
+    "description": "Day to day workflow.",
+    "icon": "wrench",
+    "isActive": true,
+    "items": [
+      "Git",
+      "Docker",
+      "Cloudinary",
+      "Postman",
+      "Playwright",
+      "nginx"
+    ],
+    "order": 7,
+    "updatedAt": "2026-08-31T09:49:28.813Z",
+    "details": "Docker Compose for anything with more than one service, so local dev and a deployed instance start the same way — Tempu runs Node, Python and Mongo together behind a Makefile. nginx serving built frontends, Cloudinary for media with publicIds tracked so deletes clean up the remote asset instead of leaking orphans, Playwright for headless browser automation and scanning, Postman and Git for the everyday.",
+    "highlights": [
+      "Docker Compose for anything multi-service — Tempu runs Node, Python and Mongo together behind a Makefile.",
+      "nginx serving built frontends, with the React build and the API deployed as separate containers.",
+      "Cloudinary with publicIds tracked alongside URLs, so deleting a record cleans up the remote asset instead of leaking orphans.",
+      "Playwright driving headless Chromium for the accessibility scanner, and Puppeteer for PDF rendering in the voucher worker."
+    ]
+  }
+]

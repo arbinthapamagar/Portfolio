@@ -7,7 +7,7 @@ import {
 } from 'motion/react';
 import { ArrowUpRight, Star } from 'lucide-react';
 import { Github } from '../ui/BrandIcons';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import SectionHeader from '../ui/SectionHeader';
 import EmptyState from '../ui/EmptyState';
 import Tilt from '../motion/Tilt';
@@ -17,6 +17,14 @@ import { EASE } from '../motion/variants';
 function ProjectCard({ project, index }) {
     const [hovered, setHovered] = useState(false);
     const ref = useRef(null);
+    const navigate = useNavigate();
+
+    // the whole card opens the case study; real links inside it (GitHub,
+    // live demo, the Case study link itself) still do their own thing
+    const openCaseStudy = (event) => {
+        if (event.target.closest('a, button')) return;
+        navigate(`/project/${project._id}`);
+    };
     const cover = project.screenshots?.[0]?.url;
 
     // pointer-tracked spotlight, kept in motion values so it never re-renders
@@ -46,7 +54,8 @@ function ProjectCard({ project, index }) {
             onMouseLeave={() => setHovered(false)}
             onMouseMove={trackPointer}
             ref={ref}
-            className="group relative [perspective:1200px]"
+            onClick={openCaseStudy}
+            className="group relative cursor-pointer [perspective:1200px]"
         >
             <Tilt max={7} className="h-full">
                 <motion.div

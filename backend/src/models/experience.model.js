@@ -13,6 +13,12 @@ const experienceSchema = new mongoose.Schema(
             default: '',
             trim: true,
         },
+        // small company / institution logo shown in the About "at a glance" card
+        logoUrl: {
+            type: String,
+            default: '',
+            trim: true,
+        },
         companyUrl: {
             type: String,
             default: '',

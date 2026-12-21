@@ -7,7 +7,6 @@ import GlowButton from '../ui/GlowButton';
 import Marquee from '../motion/Marquee';
 import Parallax from '../motion/Parallax';
 import Tilt from '../motion/Tilt';
-import NodeField from '../motion/NodeField';
 import Counter from '../motion/Counter';
 import TechIcon from '../ui/TechIcon';
 import { EASE } from '../motion/variants';
@@ -97,9 +96,6 @@ export default function GithubProfile({ githubUrl, heading }) {
                 className="pointer-events-none absolute top-1/3 -left-40 h-[30rem] w-[30rem] rounded-full opacity-40 blur-[130px]"
                 style={{ background: 'radial-gradient(circle, rgba(139,124,232,0.22), transparent 70%)' }}
             />
-
-            {/* drifting node mesh, pointer-reactive, paused off screen */}
-            <NodeField className="opacity-[0.45]" />
 
             <motion.div
                 aria-hidden="true"

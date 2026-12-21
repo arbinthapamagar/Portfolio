@@ -4,6 +4,7 @@ import { Mail, MapPin, Phone } from 'lucide-react';
 import { Facebook, Github, Instagram, Linkedin, Tiktok, Twitter } from '../ui/BrandIcons';
 import Reveal from '../motion/Reveal';
 import githubAvatar from '../../assets/github-avatar.jpg';
+import { IS_STATIC } from '../../lib/api';
 
 const SOCIALS = [
     { key: 'githubUrl', Icon: Github, label: 'GitHub' },
@@ -145,9 +146,11 @@ export default function Footer({ footer, photo }) {
                     <p>
                         © {new Date().getFullYear()} {footer?.copyright}
                     </p>
-                    <Link to="/admin/login" className="transition-colors hover:text-mist-300">
-                        Admin
-                    </Link>
+                    {!IS_STATIC && (
+                        <Link to="/admin/login" className="transition-colors hover:text-mist-300">
+                            Admin
+                        </Link>
+                    )}
                 </div>
             </div>
         </footer>

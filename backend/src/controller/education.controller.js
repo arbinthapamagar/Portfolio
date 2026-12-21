@@ -15,7 +15,7 @@ const toLines = (value) => {
 
 const TEXT_FIELDS = [
     'title', 'institution', 'affiliation', 'institutionUrl',
-    'location', 'period', 'kind', 'status', 'description', 'techStack',
+    'location', 'period', 'kind', 'status', 'description', 'techStack', 'logoUrl',
 ];
 
 const educationController = asyncHandler(async (req, res) => {

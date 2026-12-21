@@ -56,7 +56,11 @@ function RoleCard({ item, index }) {
                         <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] text-mist-500">
                             {item.company && (
                                 <span className="inline-flex items-center gap-1.5">
-                                    <Building2 className="h-3.5 w-3.5 text-glow-400/70" />
+                                    {item.logoUrl ? (
+                                        <img src={item.logoUrl} alt="" loading="lazy" className="h-5 w-5 rounded-md bg-white object-contain p-0.5" />
+                                    ) : (
+                                        <Building2 className="h-3.5 w-3.5 text-glow-400/70" />
+                                    )}
                                     {item.companyUrl ? (
                                         <a
                                             href={item.companyUrl}

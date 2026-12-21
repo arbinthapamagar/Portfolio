@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Project cover (real screenshots)</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=JetBrains+Mono&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:1000px;overflow:hidden;background:#100d26}
+.bg{position:absolute;inset:0;background:
+  radial-gradient(900px 600px at 12% 8%,rgba(111,92,216,.38),transparent 60%),
+  radial-gradient(800px 600px at 95% 100%,rgba(223,199,155,.20),transparent 60%),
+  linear-gradient(160deg,#171334,#100d26)}
+.grid{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(#fdf8ec 1px,transparent 1px),linear-gradient(90deg,#fdf8ec 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
+.tag{position:absolute;left:64px;top:52px;display:flex;align-items:center;gap:14px;font-family:'Space Grotesk';font-size:26px;font-weight:600;letter-spacing:.02em;color:#eeddbe;z-index:5}
+.tag .dot{width:14px;height:14px;border-radius:50%;background:#8b7ce8;box-shadow:0 0 24px #8b7ce8}
+.stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:44px;padding-top:50px}
+.phone{border-radius:46px;border:10px solid #2a2450;background:#000;overflow:hidden;box-shadow:0 40px 110px rgba(0,0,0,.6)}
+.phone img{display:block;width:100%}
+.browser{border-radius:18px;overflow:hidden;border:1px solid rgba(169,156,245,.3);box-shadow:0 40px 120px rgba(0,0,0,.6);background:#1d1840}
+.browser .bar{height:44px;display:flex;align-items:center;gap:9px;padding:0 18px;background:#100d26}
+.browser .bar i{width:12px;height:12px;border-radius:50%;display:block}
+.browser .bar i:nth-child(1){background:#e07a7a}.browser .bar i:nth-child(2){background:#e6c46a}.browser .bar i:nth-child(3){background:#7fcf9a}
+.browser .bar span{margin-left:16px;font-family:'JetBrains Mono';font-size:15px;color:#a99e93}
+.browser img{display:block;width:100%}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grid"></div>
+<div class="tag"><span class="dot"></span><span id="tag"></span></div>
+<div class="stage" id="stage"></div>
+<script>
+// ?tag=TEXT&layout=phones|browser&img=a.png,b.png&url=shown-in-bar
+const q = new URLSearchParams(location.search);
+document.getElementById('tag').textContent = q.get('tag') || '';
+const imgs = (q.get('img') || '').split(',').filter(Boolean);
+const stage = document.getElementById('stage');
+if (q.get('layout') === 'phones') {
+  imgs.forEach((src, i) => {
+    const mid = imgs.length === 3 && i === 1;
+    stage.insertAdjacentHTML('beforeend',
+      `<div class="phone" style="width:${mid ? 380 : 340}px;transform:translateY(${mid ? -10 : 30}px)"><img src="${src}"></div>`);
+  });
+} else {
+  stage.insertAdjacentHTML('beforeend',
+    `<div class="browser" style="width:${q.get('w') || 1320}px"><div class="bar"><i></i><i></i><i></i><span>${q.get('url') || ''}</span></div><img src="${imgs[0]}" style="height:${q.get('h') || 770}px;object-fit:cover;object-position:top"></div>`);
+}
+</script>
+</body>
+</html>

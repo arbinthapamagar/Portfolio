@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Check, Clock, Mail, MapPin, Phone, Send, TriangleAlert } from 'lucide-react';
 import { Github, Linkedin } from '../ui/BrandIcons';
-import { apiMessage, publicApi } from '../../lib/api';
+import { apiMessage, IS_STATIC, publicApi } from '../../lib/api';
 import SectionHeader from '../ui/SectionHeader';
 import GlowButton from '../ui/GlowButton';
 import Reveal from '../motion/Reveal';
@@ -250,7 +250,10 @@ export default function Contact({ heading, footer }) {
                                             transition={{ ease: EASE }}
                                             className="inline-flex items-center gap-1.5 text-sm text-emerald-400"
                                         >
-                                            <Check className="h-4 w-4" /> Message sent — I will reply soon.
+                                            <Check className="h-4 w-4" />{' '}
+                                            {IS_STATIC
+                                                ? 'Your email app opened with the message — just press send.'
+                                                : 'Message sent — I will reply soon.'}
                                         </motion.p>
                                     )}
                                     {status === 'error' && (

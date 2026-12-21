@@ -1,0 +1,16 @@
+// Cloudflare deploy for the static portfolio: a Worker that only serves the
+// files in dist/ (no backend). Deploy with `npm run deploy:cloudflare`.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "arbin-portfolio",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./dist",
+    // deep links like /project/<id> load the app instead of a 404
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    { "pattern": "arbinbabuthapamagar.com.np", "custom_domain": true },
+    { "pattern": "www.arbinbabuthapamagar.com.np", "custom_domain": true }
+  ]
+}

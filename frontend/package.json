@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "export:data": "node scripts/export-data.mjs",
     "build:static": "VITE_STATIC=true vite build && node scripts/copy-404.mjs",
-    "preview:static": "vite preview"
+    "preview:static": "vite preview",
+    "deploy:cloudflare": "BASE_PATH=/ npm run build:static && npx wrangler@latest deploy"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.4",

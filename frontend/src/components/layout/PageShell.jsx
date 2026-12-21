@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Home } from 'lucide-react';
 import Aurora from '../motion/Aurora';
 import Magnetic from '../motion/Magnetic';
 import { EASE } from '../motion/variants';
+import { usePageMeta } from '../../lib/seo';
 
 // the nav order, so every page can offer its neighbours at the bottom
 export const PAGES = [
@@ -68,6 +69,7 @@ function Pager({ path }) {
  * for the markup — this only supplies the page chrome around it.
  */
 export default function PageShell({ path, title, children }) {
+    usePageMeta(title);
     return (
         <div className="relative">
             <Aurora className="opacity-50" />

@@ -14,6 +14,7 @@ import Clients from '../components/sections/Clients';
 import Contact from '../components/sections/Contact';
 import Magnetic from '../components/motion/Magnetic';
 import { EASE } from '../components/motion/variants';
+import { usePageMeta } from '../lib/seo';
 
 // each home section doubles as a teaser for its own page
 function SeeAll({ to, label }) {
@@ -42,6 +43,7 @@ function SeeAll({ to, label }) {
 
 export default function Home() {
     const { data, booted } = useSiteData();
+    usePageMeta('Arbeen Thapa Magar', data.hero?.subtitle);
 
     return (
         <motion.div

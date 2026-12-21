@@ -14,6 +14,7 @@ import Aurora from '../components/motion/Aurora';
 import Magnetic from '../components/motion/Magnetic';
 import TechIcon, { brandHex } from '../components/ui/TechIcon';
 import { EASE } from '../components/motion/variants';
+import { usePageMeta } from '../lib/seo';
 
 /* the stack logos double as the hero art when a project has no screenshot */
 function StackHero({ project }) {
@@ -89,6 +90,7 @@ export default function ProjectDetail() {
     const [project, setProject] = useState(cached);
     const [state, setState] = useState(cached ? 'ready' : 'loading');
     const [lightbox, setLightbox] = useState(null);
+    usePageMeta(project?.title, project?.description);
 
     useEffect(() => {
         if (cached) {

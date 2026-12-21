@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { publicApi } from '../lib/api';
 import { useSiteData } from '../context/SiteDataContext';
+import { usePageMeta } from '../lib/seo';
 import Loader from '../components/ui/Loader';
 import GlowButton from '../components/ui/GlowButton';
 import Aurora from '../components/motion/Aurora';
@@ -26,6 +27,7 @@ export default function ExperienceDetail() {
     const cached = data.experience?.find((e) => e._id === id) || null;
     const [entry, setEntry] = useState(cached);
     const [state, setState] = useState(cached ? 'ready' : 'loading');
+    usePageMeta(entry && `${entry.title} at ${entry.company}`, entry?.description);
 
     useEffect(() => {
         if (cached) {
